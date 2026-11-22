@@ -9,3 +9,4 @@ frontend/dist/
 artifacts/intake.sqlite3
 artifacts/*.sqlite3
 .pytest_cache/
+*.tsbuildinfo
