@@ -4,3 +4,8 @@ __pycache__/
 venv/
 .ipynb_checkpoints/
 .streamlit/secrets.toml
+node_modules/
+frontend/dist/
+artifacts/intake.sqlite3
+artifacts/*.sqlite3
+.pytest_cache/

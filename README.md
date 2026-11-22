@@ -1,74 +1,120 @@
-# Livelihood Pattern Discovery for Skilling Recommendations
+# Livelihood Pattern Discovery & NSQF Skilling Recommendation Platform
 
-Smart India Hackathon 2026, problem statement SIH26097 (Ministry of Social Justice and Empowerment).
+Smart India Hackathon 2026 · **SIH26097** · Ministry of Social Justice and Empowerment · PM-AJAY (GIA component)
 
-This project groups rural blocks by **how their Scheduled Caste workers combine livelihood activities**
-(farm wage labour, own-farm cultivation, household industry, non-farm work, and main vs seasonal work).
-It then maps each group to skill tracks, each marked "Data-supported" or "Needs expert review". A
-single-page dashboard shows the results for non-technical officers.
+The platform groups households by their **complete combination of livelihood activities** using
+unsupervised machine learning, instead of their primary occupation alone. Each data-driven group is
+then translated into **verified NSQF qualifications** from the National Qualifications Register.
+It includes a scientific evaluation suite, a planning dashboard, PDF and CSV reports, and an optional
+English/Hindi voice assistant for household mapping.
 
-**Headline:** 1,721 rural blocks (18.5 million SC households, 6 states) fall into 4 groups. These are
-mainly farm labour with mostly seasonal work; mainly farm labour with mostly year-round work; a
-cultivation + farm labour mix; and a non-farm + farm labour mix. Against the primary-occupation
-baseline, the groups separate activities far better (ε² 0.43 vs 0.24, Calinski-Harabasz 756 vs 390)
-and are stable (bootstrap ARI 0.88). Silhouette is lower (0.27 vs 0.32); see the report for why.
-
-## Setup (about 5 minutes)
-1. Install Python 3.10 or newer.
-2. Clone or copy this folder and open a terminal in it.
-3. (Optional) Create a virtual environment: `python -m venv .venv`, then activate it
-   (`.venv\Scripts\activate` on Windows, `source .venv/bin/activate` on macOS or Linux).
-4. Install the packages: `pip install -r requirements.txt`
-5. Start the app: `streamlit run app/main.py`
-6. Open http://localhost:8501 if it does not open by itself.
-
-All processed outputs are committed, so step 5 works straight after a clone. To rebuild everything
-from the raw Census files, run `python src/run_pipeline.py` (about 1 minute). To re-download the raw
-files, run `python src/download_data.py`.
-
-## Project structure
 ```
-data/raw/            Census 2011 PCA-SC district tables (.xlsx) + manifest.json
-data/processed/      units.csv (activity mix per block), units_with_groups.csv
-data/data_notes.md   columns, assumptions, gaps, limitations
-src/                 download_data -> prepare_data -> modeling -> skilling (run_pipeline.py runs all)
-models/              cluster_model.pkl (fitted K-Means + settings)
-app/main.py          Streamlit dashboard
-reports/             final_report.md, metrics.json, method_comparison.csv, k_selection.csv,
-                     activity_separation.csv, group_vs_rest.csv, group_profiles.csv, skilling_plan.csv
-notebooks/           (empty; all steps are scripts so they run end to end)
+HOUSEHOLD DATA → VALIDATION → MULTI-ACTIVITY REPRESENTATION → UNSUPERVISED CLUSTERING
+→ SCIENTIFIC VALIDATION (vs primary-occupation baseline) → PROFILING → NSQF MAPPING → PLANNING DASHBOARD
 ```
+
+> **Data honesty.** No open household-level livelihood dataset for SC communities could be obtained
+> without registration. The household-level platform therefore runs on a clearly labelled
+> **SYNTHETIC demonstration dataset**. Every screen, export and PDF says so. A PLFS adapter is ready
+> for real data. A separate **real-data track** applies the same idea to public Census 2011 SC tables
+> at block level (see [Data](#data)).
+
+## Run it (one command)
+
+Requirements: Python 3.10+, and Node.js 18+ (needed once, to build the dashboard).
+
+```bash
+pip install -r requirements.txt
+```
+
+```bash
+python run.py
+```
+
+Then open http://127.0.0.1:8000. The first run builds the frontend. Trained artifacts are committed,
+so no retraining is needed. Use `python run.py --retrain` to re-run the full experiment (about 4–5 minutes).
+
+Development mode (hot reload): `uvicorn api.main:app --reload` in `backend/`, plus `npm run dev` in
+`frontend/` (port 5173, with `/api` proxied to 8000).
+
+Tests: `cd backend` and then `python -m pytest -q` (44 tests).
+
+## Headline results (synthetic demonstration data, seed 42)
+
+| Metric (same Hellinger effort-share space) | Primary-occupation baseline (6 groups) | **K-Means, k = 6** |
+|---|---|---|
+| Silhouette | 0.167 | **0.280** |
+| Davies-Bouldin (lower is better) | 2.194 | **1.624** |
+| Calinski-Harabasz | 258 | **409** |
+| Explained activity-mix variance R² | 0.351 | **0.461** |
+| Within-group Jaccard similarity of activity sets | 0.323 | **0.416** |
+| Activity coverage (share of a household's activities typical of its group) | 0.594 | **0.668** |
+| Activity separation, Cramér's V / Kruskal ε² | 0.480 / 0.290 | **0.579 / 0.392** |
+| Bootstrap ARI (30 refits): mean / 5th percentile | 1.0 (fixed rule) | 0.920 / 0.672 |
+| Seed ARI (20 seeds): mean / min | 1.0 (fixed rule) | 0.961 / 0.741 |
+| Sub-sample ARI at 50% / 70% / 90% | – | 0.93 / 0.94 / 0.96 |
+
+Discovered groups: **Farm labour + Construction + MGNREGA work** (629) · **Dairy + Crop farming** (478) ·
+**Small livestock + Crop farming + Forest produce** (419) · **Mixed: Small trade, Driving, Repair services** (394) ·
+**Handicraft + Tailoring** (250) · **Fishing** (230). 52 households are flagged *atypical* instead of being
+forced into a group.
+
+Because the generator planted these structures, these scores show that the **method works**. They are
+not findings about real households.
+
+## What is inside
+
+| Area | Where | Notes |
+|---|---|---|
+| Synthetic household generator | `backend/livelihood/data/synthetic.py` | Seeded and documented. Injects duplicates, missing values and invalid values to exercise validation. Its hidden labels are used only in one recovery test. |
+| PLFS adapter | `backend/livelihood/data/plfs_adapter.py` | Maps principal/subsidiary status and NIC-2008 codes to the 15 activities. Tested on a fixture only. |
+| Validation | `livelihood/preprocessing.py` | Drops PII columns, refuses mixed data sources, de-duplicates, sets impossible values to missing, reports missing values, flags outliers (IQR). |
+| Features | `livelihood/features.py` | Effort shares (income where reported, else months) → Hellinger. Alternative representations: binary/Jaccard, Gower mixed data, raw shares, months-only, 5% threshold. |
+| Baseline | `livelihood/baseline.py` | Primary occupation → Agriculture / Livestock / Labour / Business / Manufacturing / Services. |
+| Algorithms | `livelihood/clustering.py` | K-Means, GMM, Ward, average-link Jaccard, average-link Gower, K-Modes, K-Prototypes, DBSCAN (knee eps), HDBSCAN. |
+| Validation suite | `livelihood/evaluation.py` | Native and common-space silhouette, DB, CH, noise %, group sizes, within/between Jaccard, coverage, Cramér's V, ε², NMI, bootstrap / seed / sub-sample stability, per-cluster Jaccard (Hennig). |
+| Experiment | `livelihood/pipeline.py` | Selection rule, robustness to preprocessing and representation, feature importance, UMAP/PCA, versioned artifacts with data SHA-256. |
+| Profiling | `livelihood/profiling.py` | Dominant / secondary / distinguishing activities (Fisher exact, Holm), combinations, income share, months, education, skills, confidence, data-supported gaps. |
+| NSQF knowledge base | `livelihood/nsqf/` | `fetch_nqr.py` fetched **57 qualifications from nqr.gov.in** (code, level, eligibility, hours, awarding body, validity, URL). `skill_map.py` links activities to these records only (a test enforces this). |
+| Recommender | `livelihood/recommender.py` | Evidence status, confidence, eligibility share, validity flag, estimated (not confirmed) demand; providers marked "not verified". |
+| Voice assistant | `livelihood/voice/` + `frontend/src/pages/Voice.tsx` | Browser Web Speech API for STT and TTS (en-IN, hi-IN). Rule-based extraction shows evidence words and never guesses. Asks consent, confirms, then saves. |
+| API | `backend/api/main.py` | FastAPI with Pydantic validation. ML logic stays out of the routes. SQLite intake (PostgreSQL via `LIVELIHOOD_DB_URL`). |
+| Reports | `livelihood/reporting.py` | PDF (ReportLab) covering all 10 required sections, plus 3 CSV exports. |
+| Dashboard | `frontend/` | React, TypeScript, Vite, Tailwind, ECharts, Framer Motion. 9 screens. |
+| Census track (real data) | `src/`, `reports/`, `app/` | Earlier block-level analysis of Census 2011 PCA-SC (1,721 rural sub-districts). Summarised on the Data Sources screen. |
 
 ## Decisions
+
 | Decision | Why |
 |---|---|
-| **Census 2011 PCA-SC instead of a household survey** | No dataset was supplied. Open household-level surveys (RUME/NEEMSIS, NSS, IHDS) need a data-use agreement or registration. The Census is real, public and SC-specific. |
-| **Unit = rural SC population of a sub-district** | The finest level at which the Census publishes SC worker categories. It suits block-level planning, but it is not household-level (see Limitations). |
-| **6 states** (Bihar, Punjab, Rajasthan, Tamil Nadu, UP, West Bengal) | Large rural SC populations and contrasting livelihood settings, while staying small (6.9 MB). |
-| **8-share activity mix** (4 activities × main or seasonal) | Seasonal (< 6 months) work changes what training is feasible, so it is kept separate. Shares are divided by total SC workers and sum to 1. |
-| **Square-root (Hellinger) transform** | Standard for compositional data with zeros. It keeps small shares (household industry) from being swamped by large ones. |
-| **Single- vs multi-activity units kept together** | Aggregates always mix activities. 594 units have one activity ≥ 70%. A diversity index is reported rather than units being split. |
-| **Units with < 100 SC households dropped** | Shares from tiny populations are noisy. In practice only the 22 units with 0 SC households were dropped. |
-| **Baseline = largest broad activity** | The literal "primary occupation only" rule from the brief. |
-| **k = 4, K-Means** | k = 3 is best on the indices but merges seasonal and year-round farm labour. k = 4 separates them and matches the baseline's 4 groups. K-Means beat GMM and Ward at k = 4 on every index and on stability. Change `FINAL_K` in `src/config.py` to revisit this. |
-| **HDBSCAN not chosen** | It left about 51% of blocks unassigned, and every block needs a plan. |
-| **Groups smaller than 3% of units not allowed** | Too small to plan programmes for. |
-| **Rule-based names and tracks** | Reproducible and auditable. Names use only activity words, never caste or community labels. |
-| **"Data-supported" rule** | The activity behind the track is significantly higher in the group (Holm p < 0.01, rank-biserial ≥ 0.3) and ≥ 10% of its work, or the gap is directly measured. Everything else is "Needs expert review". |
-| **Place names hidden in the app** | Not personal data, but the brief asks for group-level display only. Codes stay in the CSV for follow-up. |
-| **Seed 42 everywhere** | Reproducibility. Seed checks: 30 seeds, ARI 1.00. |
+| **Synthetic demo + PLFS adapter** for household level | Real household data needs registration or a data-use agreement. Synthetic data is labelled everywhere and never mixed with real data (the pipeline raises an error). |
+| **Effort share** (income share, else share of months) as the main representation | It captures *how much* each activity matters, not just whether it is present. The basis is recorded per household. |
+| **Hellinger transform** | Standard for compositions with zeros. Euclidean distance becomes the Hellinger distance. |
+| **k chosen by stability, then silhouette** (k = 3–8) | On this data silhouette, DB and CH improve with every extra split (exact combinations form tight clumps), so they cannot choose k alone. Rule: bootstrap ARI ≥ 0.85 and every group's cluster-wise Jaccard ≥ 0.75 (Hennig 2007), then the best native silhouette. The cap of 8 is for planning usability. |
+| **Final model** chosen by a rank-average of silhouette, DB, CH, Cramér's V and bootstrap ARI, among admissible candidates (noise ≤ 10%, ARI ≥ 0.75, smallest group ≥ 2%) | Mechanical and documented in `results.json`. HDBSCAN scores higher on silhouette but leaves 27% of households unassigned. |
+| **Atypical flag** (Tukey rule on distance to own centroid) | Every household gets a plan, but outliers are shown and not hidden. |
+| **Names generated from data** | Dominant activities (≥ 60%) plus strong secondary ones (≥ 30%). These describe the group; they are not social categories. |
+| **NQR records fetched, not typed** | No invented codes or levels. Expired validity is flagged (6 of 57 on 2026-11-23). |
+| **Rule-based voice NLU** | Deterministic: it can only return what was said, with the matching words shown as evidence. |
+| **No caste field, no inference** | Eligibility comes from programme records. PLFS social group is used only as recorded, and only for filtering. |
 
-## Using household data later
-If student-sourced household data becomes available, build a table with one row per household and the
-8 share columns named in `src/config.py` (`ACTIVITIES`), save it as `data/processed/units.csv` with
-`unit_id`, `state` and `sc_households` (set to 1), and run `python src/modeling.py` and then
-`python src/skilling.py`. Remove names, phone numbers and addresses before saving.
+## Data
 
-## Limitations (short)
-1. Block-level, not household-level.
-2. The data is from 2011.
-3. No income or job-demand data, so gaps are proxies.
-4. "Other work" cannot separate livestock or forest produce.
-5. Only 6 states, with Bihar and West Bengal making up half of the units.
+| Dataset | Status | Granularity | Used for |
+|---|---|---|---|
+| `data/demo/households_SYNTHETIC_DEMO.csv` (2,430 rows → 2,400 households) | **Synthetic** | Household | Platform, models, tests |
+| Census 2011 PCA for Scheduled Castes (213 district files, 6 states) | Real, public | Sub-district aggregate | Real-data track |
+| National Qualifications Register (57 records, retrieved 2026-11-23) | Real, public | Qualification | Skill knowledge base |
+| PLFS unit-level (MoSPI) | Not included (needs registration) | Person / household | Adapter ready |
 
-Full details are in `reports/final_report.md` and `data/data_notes.md`.
+**To use PLFS:** download the unit-level files from microdata.gov.in, export person records to CSV with
+the columns listed in `plfs_adapter.REQUIRED`, call `to_households(...)`, save the result as a CSV, and
+run `run(raw_path=...)` from `livelihood.pipeline`.
+
+## Limitations
+1. The household results are synthetic. They prove the pipeline, not facts about SC households.
+2. No labour-market demand or training-centre data is used, so "diversify" tracks need local validation, and demand figures are estimates.
+3. The voice assistant covers English and Hindi. Other languages depend on the browser and are not yet translated. Chrome's speech recognition may send audio to Google.
+4. NQR validity changes over time. Re-run `python -m livelihood.nsqf.fetch_nqr` before use.
+5. Access control is minimal: household exports need a key, and there are no user accounts. Production use needs proper authentication.
+6. PCA and UMAP plots are exploratory and are not evidence of cluster quality.
