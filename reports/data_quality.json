@@ -1,0 +1,31 @@
+{
+  "raw_rows_all_levels": 9497,
+  "district_files": 213,
+  "missing_numeric_cells": 0,
+  "rural_subdistrict_rows": 1743,
+  "duplicate_rows_removed": 0,
+  "dropped_no_sc_households": 22,
+  "dropped_under_100_sc_households": 0,
+  "units_kept": 1721,
+  "sc_households_covered": 18504076,
+  "sc_population_covered": 93633973,
+  "units_by_state": {
+    "Bihar": 534,
+    "West Bengal": 341,
+    "Uttar Pradesh": 312,
+    "Rajasthan": 244,
+    "Tamil Nadu": 213,
+    "Punjab": 77
+  },
+  "consistency_check_failures": {
+    "male + female = persons": 0,
+    "main + marginal = total workers": 0,
+    "workers + non-workers = population": 0,
+    "4 main categories = main workers": 0,
+    "4 marginal categories = marginal workers": 0,
+    "literate + illiterate = population": 0,
+    "literates <= population aged 7+": 0
+  },
+  "units_with_single_dominant_activity_(>=70%)": 594,
+  "median_n_activities_10pct": 2.0
+}
