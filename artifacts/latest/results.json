@@ -1,0 +1,4055 @@
+{
+ "meta": {
+  "pipeline_version": "1.0.0",
+  "seed": 42,
+  "data_source": "SYNTHETIC_DEMO",
+  "data_file": "households_SYNTHETIC_DEMO.csv",
+  "data_sha256": "c85fd3c7908a17a492a6c2de7135f5c66d40d079b2ef50e10294b168cd36c5a3",
+  "run_seconds": 261.8,
+  "quick": false,
+  "selection_rule": "(applied mechanically):\n 1. For each k-based method, k in 3..8 (cap set in advance for planning usability) must first be\n    stable: bootstrap ARI >= 0.85 and every group's cluster-wise Jaccard >= 0.75 (Hennig 2007),\n    smallest group >= 2%. Among stable k, the one with the highest native silhouette is used. Why not the indices alone: on this data silhouette, DB and CH keep\n    improving as k grows, because households sharing an exact activity combination form tight\n    clumps; index-only selection therefore always picks the largest k (over-splitting).\n    The indices are still reported for every k (k_scan.csv).\n 2. Candidates must have noise <= 10% (every household needs a plan) and bootstrap ARI >= 0.75.\n 3. Among those, the final model has the best rank-average of: common-space silhouette, DB, CH,\n    activity separation (Cramer's V), and bootstrap ARI.",
+  "thresholds": {
+   "min_group_pct": 2.0,
+   "max_noise_pct": 10.0,
+   "min_bootstrap_ari": 0.75
+  }
+ },
+ "data_quality": {
+  "rows_in": 2430,
+  "columns_in": 61,
+  "pii_columns_dropped": [],
+  "data_sources": [
+   "SYNTHETIC_DEMO"
+  ],
+  "exact_duplicate_rows_removed": 30,
+  "duplicate_household_ids_removed": 0,
+  "value_fixes": {
+   "negative_land_set_missing": 3,
+   "months_out_of_range_set_missing": 0,
+   "unknown_primary_occupation_set_missing": 4
+  },
+  "households_without_any_activity_excluded": 0,
+  "primary_occupation_not_in_activity_list": 0,
+  "missing_by_column": {
+   "land_owned_acres": 147,
+   "head_education": 72,
+   "primary_occupation": 4,
+   "income_share_crop_farming": 418,
+   "income_share_agri_labour": 418,
+   "income_share_dairy": 418,
+   "income_share_small_livestock": 418,
+   "income_share_fishing": 418,
+   "income_share_forest_produce": 418,
+   "income_share_construction_labour": 418,
+   "income_share_nonfarm_casual": 418,
+   "income_share_public_works": 418,
+   "income_share_petty_trade": 418,
+   "income_share_handicraft": 418,
+   "income_share_tailoring": 418,
+   "income_share_transport": 418,
+   "income_share_repair_services": 418,
+   "income_share_salaried": 418
+  },
+  "rows_out": 2400,
+  "outliers": {
+   "land_owned_acres": {
+    "lower_fence": -1.3900000000000001,
+    "upper_fence": 3.6500000000000004,
+    "n_flagged": 28
+   },
+   "household_size": {
+    "lower_fence": -1.5,
+    "upper_fence": 10.5,
+    "n_flagged": 27
+   },
+   "n_activities": {
+    "lower_fence": 0.5,
+    "upper_fence": 4.5,
+    "n_flagged": 68
+   },
+   "mgnrega_days_last_year": {
+    "lower_fence": -38.0,
+    "upper_fence": 146.0,
+    "n_flagged": 0
+   }
+  }
+ },
+ "share_basis_counts": {
+  "income": 1982,
+  "months": 418
+ },
+ "chosen": {
+  "method": "kmeans",
+  "method_label": "K-Means",
+  "k": 6,
+  "why": "Best rank-average of common-space silhouette, Davies-Bouldin, Calinski-Harabasz, activity separation and bootstrap stability among admissible candidates (noise <= 10.0%, bootstrap ARI >= 0.75, smallest group >= 2.0%)."
+ },
+ "comparison": {
+  "baseline": {
+   "internal": {
+    "n_groups": 6,
+    "noise_pct": 0.16666666666667052,
+    "min_group_pct": 9.166666666666666,
+    "max_group_pct": 25.166666666666668,
+    "silhouette_native": 0.16690825844475246,
+    "silhouette_common": 0.16690825844475246,
+    "davies_bouldin": 2.1940030199644385,
+    "calinski_harabasz": 258.2747695422637
+   },
+   "information": {
+    "explained_mix_variance_r2": 0.3507858482001647,
+    "within_group_jaccard_similarity": 0.3226718008518219,
+    "between_group_jaccard_similarity": 0.11192630231380463,
+    "activity_coverage": 0.5942374195087049,
+    "activity_separation_cramers_v": 0.47997904025336086,
+    "activity_separation_epsilon_sq": 0.2901572981799879,
+    "mean_nmi_with_each_activity": 0.10279298431660022,
+    "per_activity_cramers_v": {
+     "crop_farming": 0.5855910415191371,
+     "agri_labour": 0.5003110653824229,
+     "dairy": 0.4993349413212033,
+     "small_livestock": 0.350610000626497,
+     "fishing": 0.30588954673427815,
+     "forest_produce": 0.13241010637589262,
+     "construction_labour": 0.4993056739745549,
+     "nonfarm_casual": 0.21081592918145367,
+     "public_works": 0.39543749806496264,
+     "petty_trade": 0.7504862880762948,
+     "handicraft": 0.7299504426191935,
+     "tailoring": 0.44729086855866484,
+     "transport": 0.6233051189498959,
+     "repair_services": 0.5757853808992442,
+     "salaried": 0.5931617015167167
+    }
+   },
+   "groups": {
+    "Livestock": 604,
+    "Labour": 604,
+    "Services": 393,
+    "Agriculture": 349,
+    "Business": 226,
+    "Manufacturing": 220,
+    "Not recorded": 4
+   },
+   "stability": {
+    "bootstrap_ari_mean": 1.0,
+    "seed_ari_mean": 1.0,
+    "note": "Rule-based: resampling cannot change it (1.0 by construction, not a merit)."
+   }
+  },
+  "model": {
+   "internal": {
+    "n_groups": 6,
+    "noise_pct": 0.0,
+    "min_group_pct": 9.583333333333334,
+    "max_group_pct": 26.208333333333332,
+    "silhouette_native": 0.2804351138124283,
+    "silhouette_common": 0.2804351138124283,
+    "davies_bouldin": 1.623720267133244,
+    "calinski_harabasz": 409.0432894556224
+   },
+   "information": {
+    "explained_mix_variance_r2": 0.4607156401513445,
+    "within_group_jaccard_similarity": 0.416034072637558,
+    "between_group_jaccard_similarity": 0.09235170483589172,
+    "activity_coverage": 0.6676011904761905,
+    "activity_separation_cramers_v": 0.5792414880273571,
+    "activity_separation_epsilon_sq": 0.39233913363331646,
+    "mean_nmi_with_each_activity": 0.14407678756872572,
+    "per_activity_cramers_v": {
+     "crop_farming": 0.761033926264899,
+     "agri_labour": 0.563767108011375,
+     "dairy": 0.8389998316398226,
+     "small_livestock": 0.8007977212034472,
+     "fishing": 0.8740301903600569,
+     "forest_produce": 0.2928912651992745,
+     "construction_labour": 0.5461935621516687,
+     "nonfarm_casual": 0.28401376733722467,
+     "public_works": 0.4857853824858067,
+     "petty_trade": 0.42261071708321,
+     "handicraft": 0.8801156899394484,
+     "tailoring": 0.4130142760539612,
+     "transport": 0.5680416179307246,
+     "repair_services": 0.464438847705831,
+     "salaried": 0.49288841704360625
+    }
+   },
+   "stability": {
+    "bootstrap_ari_mean": 0.91958159406915,
+    "bootstrap_ari_p05": 0.6719934354425496,
+    "seed_ari_mean": 0.961065452521907,
+    "seed_ari_min": 0.740713462357043,
+    "seed_test": "20 seeds",
+    "subsample_ari": {
+     "50%": 0.9283724817310031,
+     "70%": 0.9405610280488366,
+     "90%": 0.9637156122396408
+    },
+    "clusterwise_jaccard": {
+     "0": 0.9541496770442135,
+     "1": 0.9584185110390184,
+     "2": 0.8797094679100179,
+     "3": 0.8808778752644179,
+     "4": 0.970855794193604,
+     "5": 0.9509907666974076
+    }
+   }
+  },
+  "crosstab_baseline_by_group": {
+   "Agriculture": {
+    "0": 37,
+    "1": 173,
+    "2": 127,
+    "3": 4,
+    "4": 3,
+    "5": 5
+   },
+   "Business": {
+    "0": 8,
+    "1": 4,
+    "2": 70,
+    "3": 79,
+    "4": 38,
+    "5": 27
+   },
+   "Labour": {
+    "0": 542,
+    "1": 6,
+    "2": 24,
+    "3": 9,
+    "4": 4,
+    "5": 19
+   },
+   "Livestock": {
+    "0": 2,
+    "1": 272,
+    "2": 169,
+    "3": 0,
+    "4": 2,
+    "5": 159
+   },
+   "Manufacturing": {
+    "0": 15,
+    "1": 5,
+    "2": 8,
+    "3": 0,
+    "4": 188,
+    "5": 4
+   },
+   "Not recorded": {
+    "0": 1,
+    "1": 0,
+    "2": 1,
+    "3": 0,
+    "4": 1,
+    "5": 1
+   },
+   "Services": {
+    "0": 24,
+    "1": 18,
+    "2": 20,
+    "3": 302,
+    "4": 14,
+    "5": 15
+   }
+  }
+ },
+ "robustness_ari": {
+  "preprocessing: raw_share": 0.5558732333116153,
+  "preprocessing: months_share": 0.8703254611781752,
+  "preprocessing: threshold5": 0.9879931247121259,
+  "other method: Gaussian Mixture": 0.3623110441424273,
+  "other method: Agglomerative (Ward)": 0.46410561026213926,
+  "other method: Agglomerative (average, Jaccard)": 0.15751334448007825,
+  "other method: Agglomerative (average, Gower)": 0.41076684544522274,
+  "other method: K-Modes": 0.20741183337576385,
+  "other method: K-Prototypes": 0.015286778847373294,
+  "other method: DBSCAN": 0.00037412870420839965,
+  "other method: HDBSCAN": 0.15181401542032782
+ },
+ "feature_importance": [
+  {
+   "feature": "handicraft",
+   "cramers_v": 0.8801156899394484,
+   "mutual_information": 0.26546089085038327
+  },
+  {
+   "feature": "fishing",
+   "cramers_v": 0.8740301903600569,
+   "mutual_information": 0.2989808704352792
+  },
+  {
+   "feature": "dairy",
+   "cramers_v": 0.8389998316398226,
+   "mutual_information": 0.3036060117959427
+  },
+  {
+   "feature": "small_livestock",
+   "cramers_v": 0.8007977212034472,
+   "mutual_information": 0.331203653351098
+  },
+  {
+   "feature": "crop_farming",
+   "cramers_v": 0.761033926264899,
+   "mutual_information": 0.3290672570781732
+  },
+  {
+   "feature": "transport",
+   "cramers_v": 0.5680416179307246,
+   "mutual_information": 0.13098424501170003
+  },
+  {
+   "feature": "agri_labour",
+   "cramers_v": 0.563767108011375,
+   "mutual_information": 0.2986766126299898
+  },
+  {
+   "feature": "construction_labour",
+   "cramers_v": 0.5461935621516687,
+   "mutual_information": 0.182915852304268
+  },
+  {
+   "feature": "salaried",
+   "cramers_v": 0.49288841704360625,
+   "mutual_information": 0.11954809292931845
+  },
+  {
+   "feature": "public_works",
+   "cramers_v": 0.4857853824858067,
+   "mutual_information": 0.12634850253782925
+  },
+  {
+   "feature": "repair_services",
+   "cramers_v": 0.464438847705831,
+   "mutual_information": 0.08410809320057044
+  },
+  {
+   "feature": "petty_trade",
+   "cramers_v": 0.42261071708321,
+   "mutual_information": 0.1057828188097587
+  },
+  {
+   "feature": "tailoring",
+   "cramers_v": 0.4130142760539612,
+   "mutual_information": 0.06815603211921406
+  },
+  {
+   "feature": "forest_produce",
+   "cramers_v": 0.2928912651992745,
+   "mutual_information": 0.07550580827831777
+  },
+  {
+   "feature": "nonfarm_casual",
+   "cramers_v": 0.28401376733722467,
+   "mutual_information": 0.05079769252450017
+  }
+ ],
+ "context_eta_squared": {
+  "land_owned_acres": 0.2891810115707649,
+  "head_education_ord": 0.030301385734405988,
+  "household_size": 0.00028766635029696874,
+  "seasonal_migration": 0.07901946787079132,
+  "received_vocational_training": 0.0059473393317476635
+ },
+ "atypical_households": 52,
+ "pca_explained_variance": [
+  0.1885947296045717,
+  0.13986127286843958
+ ],
+ "cooccurrence": {
+  "activities": [
+   "crop_farming",
+   "agri_labour",
+   "dairy",
+   "small_livestock",
+   "fishing",
+   "forest_produce",
+   "construction_labour",
+   "nonfarm_casual",
+   "public_works",
+   "petty_trade",
+   "handicraft",
+   "tailoring",
+   "transport",
+   "repair_services",
+   "salaried"
+  ],
+  "matrix": [
+   [
+    716,
+    293,
+    352,
+    280,
+    29,
+    30,
+    41,
+    30,
+    39,
+    116,
+    26,
+    22,
+    25,
+    19,
+    28
+   ],
+   [
+    293,
+    1184,
+    187,
+    216,
+    106,
+    200,
+    383,
+    187,
+    382,
+    104,
+    90,
+    61,
+    49,
+    37,
+    34
+   ],
+   [
+    352,
+    187,
+    416,
+    86,
+    24,
+    22,
+    22,
+    16,
+    20,
+    23,
+    16,
+    20,
+    13,
+    10,
+    19
+   ],
+   [
+    280,
+    216,
+    86,
+    513,
+    26,
+    118,
+    32,
+    19,
+    65,
+    120,
+    26,
+    22,
+    30,
+    22,
+    20
+   ],
+   [
+    29,
+    106,
+    24,
+    26,
+    293,
+    23,
+    21,
+    74,
+    16,
+    52,
+    16,
+    12,
+    11,
+    20,
+    15
+   ],
+   [
+    30,
+    200,
+    22,
+    118,
+    23,
+    330,
+    23,
+    15,
+    105,
+    19,
+    20,
+    18,
+    17,
+    17,
+    16
+   ],
+   [
+    41,
+    383,
+    22,
+    32,
+    21,
+    23,
+    513,
+    115,
+    211,
+    56,
+    22,
+    30,
+    44,
+    45,
+    34
+   ],
+   [
+    30,
+    187,
+    16,
+    19,
+    74,
+    15,
+    115,
+    295,
+    89,
+    36,
+    19,
+    22,
+    19,
+    14,
+    13
+   ],
+   [
+    39,
+    382,
+    20,
+    65,
+    16,
+    105,
+    211,
+    89,
+    468,
+    30,
+    24,
+    29,
+    16,
+    23,
+    15
+   ],
+   [
+    116,
+    104,
+    23,
+    120,
+    52,
+    19,
+    56,
+    36,
+    30,
+    406,
+    65,
+    35,
+    66,
+    67,
+    50
+   ],
+   [
+    26,
+    90,
+    16,
+    26,
+    16,
+    20,
+    22,
+    19,
+    24,
+    65,
+    289,
+    91,
+    11,
+    10,
+    14
+   ],
+   [
+    22,
+    61,
+    20,
+    22,
+    12,
+    18,
+    30,
+    22,
+    29,
+    35,
+    91,
+    185,
+    13,
+    7,
+    8
+   ],
+   [
+    25,
+    49,
+    13,
+    30,
+    11,
+    17,
+    44,
+    19,
+    16,
+    66,
+    11,
+    13,
+    214,
+    50,
+    53
+   ],
+   [
+    19,
+    37,
+    10,
+    22,
+    20,
+    17,
+    45,
+    14,
+    23,
+    67,
+    10,
+    7,
+    50,
+    189,
+    53
+   ],
+   [
+    28,
+    34,
+    19,
+    20,
+    15,
+    16,
+    34,
+    13,
+    15,
+    50,
+    14,
+    8,
+    53,
+    53,
+    172
+   ]
+  ]
+ },
+ "profiles": [
+  {
+   "group": 0,
+   "name": "Farm labour + Construction + MGNREGA work",
+   "households": 629,
+   "pct_households": 26.208333333333332,
+   "dominant_activities": [
+    "agri_labour"
+   ],
+   "secondary_activities": [
+    "construction_labour",
+    "public_works"
+   ],
+   "distinguishing_activities": [
+    "construction_labour",
+    "public_works",
+    "agri_labour",
+    "nonfarm_casual"
+   ],
+   "activity_prevalence": {
+    "crop_farming": 0.0318,
+    "agri_labour": 0.9396,
+    "dairy": 0.0016,
+    "small_livestock": 0.0064,
+    "fishing": 0.0095,
+    "forest_produce": 0.1558,
+    "construction_labour": 0.5771,
+    "nonfarm_casual": 0.2273,
+    "public_works": 0.5135,
+    "petty_trade": 0.0159,
+    "handicraft": 0.0095,
+    "tailoring": 0.0413,
+    "transport": 0.0175,
+    "repair_services": 0.0207,
+    "salaried": 0.0048
+   },
+   "activity_lift": {
+    "crop_farming": 0.081,
+    "agri_labour": 2.806,
+    "dairy": 0.007,
+    "small_livestock": 0.022,
+    "fishing": 0.059,
+    "forest_produce": 1.189,
+    "construction_labour": 6.814,
+    "nonfarm_casual": 2.649,
+    "public_works": 6.272,
+    "petty_trade": 0.071,
+    "handicraft": 0.06,
+    "tailoring": 0.46,
+    "transport": 0.153,
+    "repair_services": 0.208,
+    "salaried": 0.05
+   },
+   "mean_effort_share": {
+    "crop_farming": 0.0115,
+    "agri_labour": 0.4335,
+    "dairy": 0.0008,
+    "small_livestock": 0.0016,
+    "fishing": 0.0022,
+    "forest_produce": 0.0566,
+    "construction_labour": 0.2712,
+    "nonfarm_casual": 0.061,
+    "public_works": 0.1131,
+    "petty_trade": 0.0072,
+    "handicraft": 0.0034,
+    "tailoring": 0.0169,
+    "transport": 0.0083,
+    "repair_services": 0.0108,
+    "salaried": 0.0021
+   },
+   "income_share_mean": {
+    "crop_farming": 0.0115,
+    "agri_labour": 0.4262,
+    "dairy": 0.001,
+    "small_livestock": 0.0018,
+    "fishing": 0.0025,
+    "forest_produce": 0.055,
+    "construction_labour": 0.2859,
+    "nonfarm_casual": 0.0587,
+    "public_works": 0.11,
+    "petty_trade": 0.0057,
+    "handicraft": 0.004,
+    "tailoring": 0.0183,
+    "transport": 0.0081,
+    "repair_services": 0.0098,
+    "salaried": 0.0014
+   },
+   "income_data_households": 533,
+   "top_combinations": [
+    {
+     "activities": [
+      "agri_labour",
+      "construction_labour",
+      "public_works"
+     ],
+     "households": 102,
+     "pct": 16.2
+    },
+    {
+     "activities": [
+      "agri_labour",
+      "construction_labour"
+     ],
+     "households": 93,
+     "pct": 14.8
+    },
+    {
+     "activities": [
+      "agri_labour"
+     ],
+     "households": 60,
+     "pct": 9.5
+    },
+    {
+     "activities": [
+      "agri_labour",
+      "public_works"
+     ],
+     "households": 57,
+     "pct": 9.1
+    },
+    {
+     "activities": [
+      "agri_labour",
+      "forest_produce"
+     ],
+     "households": 46,
+     "pct": 7.3
+    }
+   ],
+   "top_pairs": [
+    {
+     "activities": [
+      "agri_labour",
+      "construction_labour"
+     ],
+     "households": 339,
+     "pct": 53.9
+    },
+    {
+     "activities": [
+      "agri_labour",
+      "public_works"
+     ],
+     "households": 302,
+     "pct": 48.0
+    },
+    {
+     "activities": [
+      "construction_labour",
+      "public_works"
+     ],
+     "households": 189,
+     "pct": 30.0
+    },
+    {
+     "activities": [
+      "agri_labour",
+      "nonfarm_casual"
+     ],
+     "households": 137,
+     "pct": 21.8
+    },
+    {
+     "activities": [
+      "construction_labour",
+      "nonfarm_casual"
+     ],
+     "households": 101,
+     "pct": 16.1
+    }
+   ],
+   "mean_activities": 2.572337042925278,
+   "mean_months_by_activity": {
+    "crop_farming": 7.1,
+    "agri_labour": 4.1,
+    "dairy": 12.0,
+    "small_livestock": 9.5,
+    "fishing": 4.8,
+    "forest_produce": 3.9,
+    "construction_labour": 4.2,
+    "nonfarm_casual": 3.1,
+    "public_works": 1.6,
+    "petty_trade": 9.5,
+    "handicraft": 7.8,
+    "tailoring": 8.6,
+    "transport": 10.1,
+    "repair_services": 9.2,
+    "salaried": 11.7
+   },
+   "seasonal_migration_pct": 43.40222575516693,
+   "mgnrega_participation_pct": 51.35135135135135,
+   "education_distribution": {
+    "none": 0.021,
+    "primary": 0.091,
+    "middle": 0.202,
+    "secondary": 0.316,
+    "higher_secondary": 0.237,
+    "graduate": 0.134
+   },
+   "education_missing_pct": 3.6565977742448332,
+   "vocational_training_pct": 13.513513513513514,
+   "existing_skills": {
+    "none": 0.638,
+    "masonry": 0.343,
+    "tailoring": 0.01,
+    "electrical repair": 0.003,
+    "driving": 0.003,
+    "weaving": 0.002,
+    "animal care": 0.002
+   },
+   "female_headed_pct": 16.05723370429253,
+   "regions": {
+    "East": 0.405,
+    "North": 0.229,
+    "South": 0.219,
+    "Central": 0.146
+   },
+   "confidence": {
+    "mean_assignment_margin": 0.40445331934337353,
+    "atypical_pct": 1.9077901430842605,
+    "clusterwise_stability_jaccard": 0.9541496770442135
+   },
+   "mean_entropy": 0.27326404950607147
+  },
+  {
+   "group": 1,
+   "name": "Dairy + Crop farming",
+   "households": 478,
+   "pct_households": 19.916666666666664,
+   "dominant_activities": [
+    "dairy",
+    "crop_farming"
+   ],
+   "secondary_activities": [],
+   "distinguishing_activities": [
+    "dairy",
+    "crop_farming"
+   ],
+   "activity_prevalence": {
+    "crop_farming": 0.9226,
+    "agri_labour": 0.4477,
+    "dairy": 0.8096,
+    "small_livestock": 0.1695,
+    "fishing": 0.0293,
+    "forest_produce": 0.0502,
+    "construction_labour": 0.0439,
+    "nonfarm_casual": 0.0293,
+    "public_works": 0.046,
+    "petty_trade": 0.0439,
+    "handicraft": 0.0293,
+    "tailoring": 0.0418,
+    "transport": 0.0188,
+    "repair_services": 0.0126,
+    "salaried": 0.023
+   },
+   "activity_lift": {
+    "crop_farming": 6.448,
+    "agri_labour": 0.887,
+    "dairy": 53.658,
+    "small_livestock": 0.754,
+    "fishing": 0.202,
+    "forest_produce": 0.315,
+    "construction_labour": 0.172,
+    "nonfarm_casual": 0.2,
+    "public_works": 0.198,
+    "petty_trade": 0.219,
+    "handicraft": 0.205,
+    "tailoring": 0.487,
+    "transport": 0.177,
+    "repair_services": 0.132,
+    "salaried": 0.275
+   },
+   "mean_effort_share": {
+    "crop_farming": 0.3951,
+    "agri_labour": 0.0753,
+    "dairy": 0.4091,
+    "small_livestock": 0.0364,
+    "fishing": 0.0062,
+    "forest_produce": 0.0058,
+    "construction_labour": 0.0082,
+    "nonfarm_casual": 0.0039,
+    "public_works": 0.0038,
+    "petty_trade": 0.0154,
+    "handicraft": 0.0077,
+    "tailoring": 0.0114,
+    "transport": 0.0071,
+    "repair_services": 0.0052,
+    "salaried": 0.0093
+   },
+   "income_share_mean": {
+    "crop_farming": 0.3873,
+    "agri_labour": 0.0696,
+    "dairy": 0.4216,
+    "small_livestock": 0.0364,
+    "fishing": 0.006,
+    "forest_produce": 0.0052,
+    "construction_labour": 0.0098,
+    "nonfarm_casual": 0.0047,
+    "public_works": 0.0037,
+    "petty_trade": 0.0148,
+    "handicraft": 0.0085,
+    "tailoring": 0.0106,
+    "transport": 0.0064,
+    "repair_services": 0.0058,
+    "salaried": 0.0097
+   },
+   "income_data_households": 400,
+   "top_combinations": [
+    {
+     "activities": [
+      "crop_farming",
+      "dairy"
+     ],
+     "households": 100,
+     "pct": 20.9
+    },
+    {
+     "activities": [
+      "agri_labour",
+      "crop_farming",
+      "dairy"
+     ],
+     "households": 97,
+     "pct": 20.3
+    },
+    {
+     "activities": [
+      "crop_farming"
+     ],
+     "households": 44,
+     "pct": 9.2
+    },
+    {
+     "activities": [
+      "crop_farming",
+      "dairy",
+      "small_livestock"
+     ],
+     "households": 27,
+     "pct": 5.6
+    },
+    {
+     "activities": [
+      "agri_labour",
+      "crop_farming"
+     ],
+     "households": 26,
+     "pct": 5.4
+    }
+   ],
+   "top_pairs": [
+    {
+     "activities": [
+      "crop_farming",
+      "dairy"
+     ],
+     "households": 350,
+     "pct": 73.2
+    },
+    {
+     "activities": [
+      "agri_labour",
+      "crop_farming"
+     ],
+     "households": 199,
+     "pct": 41.6
+    },
+    {
+     "activities": [
+      "agri_labour",
+      "dairy"
+     ],
+     "households": 176,
+     "pct": 36.8
+    },
+    {
+     "activities": [
+      "dairy",
+      "small_livestock"
+     ],
+     "households": 81,
+     "pct": 16.9
+    },
+    {
+     "activities": [
+      "crop_farming",
+      "small_livestock"
+     ],
+     "households": 75,
+     "pct": 15.7
+    }
+   ],
+   "mean_activities": 2.717573221757322,
+   "mean_months_by_activity": {
+    "crop_farming": 7.1,
+    "agri_labour": 4.1,
+    "dairy": 10.8,
+    "small_livestock": 10.0,
+    "fishing": 6.8,
+    "forest_produce": 4.0,
+    "construction_labour": 3.3,
+    "nonfarm_casual": 3.3,
+    "public_works": 1.5,
+    "petty_trade": 8.4,
+    "handicraft": 8.3,
+    "tailoring": 7.8,
+    "transport": 9.8,
+    "repair_services": 10.2,
+    "salaried": 11.7
+   },
+   "seasonal_migration_pct": 14.644351464435147,
+   "mgnrega_participation_pct": 4.602510460251046,
+   "education_distribution": {
+    "none": 0.006,
+    "primary": 0.084,
+    "middle": 0.197,
+    "secondary": 0.356,
+    "higher_secondary": 0.23,
+    "graduate": 0.128
+   },
+   "education_missing_pct": 2.510460251046025,
+   "vocational_training_pct": 14.853556485355648,
+   "existing_skills": {
+    "none": 0.561,
+    "animal care": 0.433,
+    "tailoring": 0.002,
+    "driving": 0.002,
+    "masonry": 0.002
+   },
+   "female_headed_pct": 13.389121338912133,
+   "regions": {
+    "North": 0.337,
+    "East": 0.305,
+    "South": 0.22,
+    "Central": 0.138
+   },
+   "confidence": {
+    "mean_assignment_margin": 0.46157619873304967,
+    "atypical_pct": 0.0,
+    "clusterwise_stability_jaccard": 0.9584185110390184
+   },
+   "mean_entropy": 0.2998254868453084
+  },
+  {
+   "group": 2,
+   "name": "Small livestock + Crop farming + Forest produce",
+   "households": 419,
+   "pct_households": 17.458333333333336,
+   "dominant_activities": [
+    "small_livestock"
+   ],
+   "secondary_activities": [
+    "crop_farming",
+    "forest_produce"
+   ],
+   "distinguishing_activities": [
+    "small_livestock",
+    "forest_produce",
+    "crop_farming",
+    "petty_trade"
+   ],
+   "activity_prevalence": {
+    "crop_farming": 0.4678,
+    "agri_labour": 0.3914,
+    "dairy": 0.0095,
+    "small_livestock": 0.9165,
+    "fishing": 0.0358,
+    "forest_produce": 0.3389,
+    "construction_labour": 0.0477,
+    "nonfarm_casual": 0.0358,
+    "public_works": 0.1432,
+    "petty_trade": 0.2411,
+    "handicraft": 0.0215,
+    "tailoring": 0.0382,
+    "transport": 0.0239,
+    "repair_services": 0.0263,
+    "salaried": 0.0095
+   },
+   "activity_lift": {
+    "crop_farming": 1.782,
+    "agri_labour": 0.76,
+    "dairy": 0.046,
+    "small_livestock": 14.074,
+    "fishing": 0.255,
+    "forest_produce": 3.571,
+    "construction_labour": 0.192,
+    "nonfarm_casual": 0.253,
+    "public_works": 0.695,
+    "petty_trade": 1.566,
+    "handicraft": 0.152,
+    "tailoring": 0.448,
+    "transport": 0.232,
+    "repair_services": 0.292,
+    "salaried": 0.113
+   },
+   "mean_effort_share": {
+    "crop_farming": 0.1852,
+    "agri_labour": 0.0843,
+    "dairy": 0.0037,
+    "small_livestock": 0.4045,
+    "fishing": 0.0088,
+    "forest_produce": 0.1279,
+    "construction_labour": 0.0097,
+    "nonfarm_casual": 0.0054,
+    "public_works": 0.0195,
+    "petty_trade": 0.1064,
+    "handicraft": 0.0065,
+    "tailoring": 0.0126,
+    "transport": 0.0095,
+    "repair_services": 0.0116,
+    "salaried": 0.0044
+   },
+   "income_share_mean": {
+    "crop_farming": 0.2048,
+    "agri_labour": 0.0815,
+    "dairy": 0.0029,
+    "small_livestock": 0.3899,
+    "fishing": 0.0086,
+    "forest_produce": 0.1219,
+    "construction_labour": 0.0095,
+    "nonfarm_casual": 0.0056,
+    "public_works": 0.0198,
+    "petty_trade": 0.1141,
+    "handicraft": 0.0064,
+    "tailoring": 0.0123,
+    "transport": 0.0061,
+    "repair_services": 0.0122,
+    "salaried": 0.0045
+   },
+   "income_data_households": 326,
+   "top_combinations": [
+    {
+     "activities": [
+      "crop_farming",
+      "small_livestock"
+     ],
+     "households": 65,
+     "pct": 15.5
+    },
+    {
+     "activities": [
+      "crop_farming",
+      "petty_trade",
+      "small_livestock"
+     ],
+     "households": 39,
+     "pct": 9.3
+    },
+    {
+     "activities": [
+      "agri_labour",
+      "forest_produce",
+      "small_livestock"
+     ],
+     "households": 29,
+     "pct": 6.9
+    },
+    {
+     "activities": [
+      "forest_produce"
+     ],
+     "households": 28,
+     "pct": 6.7
+    },
+    {
+     "activities": [
+      "agri_labour",
+      "crop_farming",
+      "small_livestock"
+     ],
+     "households": 25,
+     "pct": 6.0
+    }
+   ],
+   "top_pairs": [
+    {
+     "activities": [
+      "crop_farming",
+      "small_livestock"
+     ],
+     "households": 195,
+     "pct": 46.5
+    },
+    {
+     "activities": [
+      "agri_labour",
+      "small_livestock"
+     ],
+     "households": 164,
+     "pct": 39.1
+    },
+    {
+     "activities": [
+      "forest_produce",
+      "small_livestock"
+     ],
+     "households": 107,
+     "pct": 25.5
+    },
+    {
+     "activities": [
+      "petty_trade",
+      "small_livestock"
+     ],
+     "households": 101,
+     "pct": 24.1
+    },
+    {
+     "activities": [
+      "crop_farming",
+      "petty_trade"
+     ],
+     "households": 72,
+     "pct": 17.2
+    }
+   ],
+   "mean_activities": 2.747016706443914,
+   "mean_months_by_activity": {
+    "crop_farming": 7.0,
+    "agri_labour": 3.9,
+    "dairy": 11.5,
+    "small_livestock": 9.9,
+    "fishing": 6.1,
+    "forest_produce": 4.2,
+    "construction_labour": 2.6,
+    "nonfarm_casual": 2.8,
+    "public_works": 1.7,
+    "petty_trade": 9.7,
+    "handicraft": 8.8,
+    "tailoring": 7.9,
+    "transport": 9.6,
+    "repair_services": 10.3,
+    "salaried": 12.0
+   },
+   "seasonal_migration_pct": 22.195704057279237,
+   "mgnrega_participation_pct": 14.319809069212411,
+   "education_distribution": {
+    "none": 0.012,
+    "primary": 0.062,
+    "middle": 0.203,
+    "secondary": 0.36,
+    "higher_secondary": 0.232,
+    "graduate": 0.131
+   },
+   "education_missing_pct": 4.05727923627685,
+   "vocational_training_pct": 9.54653937947494,
+   "existing_skills": {
+    "none": 0.897,
+    "masonry": 0.031,
+    "tailoring": 0.026,
+    "driving": 0.017,
+    "electrical repair": 0.014,
+    "weaving": 0.01,
+    "animal care": 0.005
+   },
+   "female_headed_pct": 18.138424821002385,
+   "regions": {
+    "East": 0.315,
+    "North": 0.284,
+    "South": 0.232,
+    "Central": 0.169
+   },
+   "confidence": {
+    "mean_assignment_margin": 0.2818165728180246,
+    "atypical_pct": 8.353221957040573,
+    "clusterwise_stability_jaccard": 0.8797094679100179
+   },
+   "mean_entropy": 0.30496318993026283
+  },
+  {
+   "group": 3,
+   "name": "Mixed: Small trade, Driving, Repair services",
+   "households": 394,
+   "pct_households": 16.416666666666664,
+   "dominant_activities": [],
+   "secondary_activities": [
+    "petty_trade",
+    "transport",
+    "repair_services",
+    "salaried"
+   ],
+   "distinguishing_activities": [
+    "transport",
+    "salaried",
+    "repair_services",
+    "petty_trade"
+   ],
+   "activity_prevalence": {
+    "crop_farming": 0.1117,
+    "agri_labour": 0.1574,
+    "dairy": 0.0305,
+    "small_livestock": 0.0711,
+    "fishing": 0.0508,
+    "forest_produce": 0.0888,
+    "construction_labour": 0.2081,
+    "nonfarm_casual": 0.099,
+    "public_works": 0.0736,
+    "petty_trade": 0.467,
+    "handicraft": 0.0305,
+    "tailoring": 0.0406,
+    "transport": 0.4543,
+    "repair_services": 0.3604,
+    "salaried": 0.3579
+   },
+   "activity_lift": {
+    "crop_farming": 0.333,
+    "agri_labour": 0.281,
+    "dairy": 0.151,
+    "small_livestock": 0.294,
+    "fishing": 0.373,
+    "forest_produce": 0.604,
+    "construction_labour": 0.969,
+    "nonfarm_casual": 0.776,
+    "public_works": 0.336,
+    "petty_trade": 4.22,
+    "handicraft": 0.221,
+    "tailoring": 0.482,
+    "transport": 26.039,
+    "repair_services": 15.382,
+    "salaried": 23.158
+   },
+   "mean_effort_share": {
+    "crop_farming": 0.0289,
+    "agri_labour": 0.0191,
+    "dairy": 0.0076,
+    "small_livestock": 0.0112,
+    "fishing": 0.0075,
+    "forest_produce": 0.0094,
+    "construction_labour": 0.0409,
+    "nonfarm_casual": 0.0241,
+    "public_works": 0.0045,
+    "petty_trade": 0.2189,
+    "handicraft": 0.0056,
+    "tailoring": 0.0084,
+    "transport": 0.2393,
+    "repair_services": 0.1715,
+    "salaried": 0.2032
+   },
+   "income_share_mean": {
+    "crop_farming": 0.0287,
+    "agri_labour": 0.0175,
+    "dairy": 0.0083,
+    "small_livestock": 0.0113,
+    "fishing": 0.0077,
+    "forest_produce": 0.0079,
+    "construction_labour": 0.0438,
+    "nonfarm_casual": 0.0256,
+    "public_works": 0.0051,
+    "petty_trade": 0.2249,
+    "handicraft": 0.0059,
+    "tailoring": 0.0092,
+    "transport": 0.226,
+    "repair_services": 0.1736,
+    "salaried": 0.2045
+   },
+   "income_data_households": 322,
+   "top_combinations": [
+    {
+     "activities": [
+      "transport"
+     ],
+     "households": 29,
+     "pct": 7.4
+    },
+    {
+     "activities": [
+      "repair_services"
+     ],
+     "households": 16,
+     "pct": 4.1
+    },
+    {
+     "activities": [
+      "petty_trade"
+     ],
+     "households": 16,
+     "pct": 4.1
+    },
+    {
+     "activities": [
+      "repair_services",
+      "salaried"
+     ],
+     "households": 12,
+     "pct": 3.0
+    },
+    {
+     "activities": [
+      "petty_trade",
+      "repair_services"
+     ],
+     "households": 12,
+     "pct": 3.0
+    }
+   ],
+   "top_pairs": [
+    {
+     "activities": [
+      "petty_trade",
+      "transport"
+     ],
+     "households": 65,
+     "pct": 16.5
+    },
+    {
+     "activities": [
+      "petty_trade",
+      "repair_services"
+     ],
+     "households": 63,
+     "pct": 16.0
+    },
+    {
+     "activities": [
+      "salaried",
+      "transport"
+     ],
+     "households": 53,
+     "pct": 13.5
+    },
+    {
+     "activities": [
+      "repair_services",
+      "salaried"
+     ],
+     "households": 52,
+     "pct": 13.2
+    },
+    {
+     "activities": [
+      "repair_services",
+      "transport"
+     ],
+     "households": 50,
+     "pct": 12.7
+    }
+   ],
+   "mean_activities": 2.6015228426395938,
+   "mean_months_by_activity": {
+    "crop_farming": 7.0,
+    "agri_labour": 3.5,
+    "dairy": 10.8,
+    "small_livestock": 9.4,
+    "fishing": 6.2,
+    "forest_produce": 4.1,
+    "construction_labour": 4.2,
+    "nonfarm_casual": 2.8,
+    "public_works": 1.7,
+    "petty_trade": 10.1,
+    "handicraft": 8.6,
+    "tailoring": 8.1,
+    "transport": 9.7,
+    "repair_services": 9.9,
+    "salaried": 11.8
+   },
+   "seasonal_migration_pct": 17.258883248730964,
+   "mgnrega_participation_pct": 7.3604060913705585,
+   "education_distribution": {
+    "none": 0.003,
+    "primary": 0.041,
+    "middle": 0.185,
+    "secondary": 0.322,
+    "higher_secondary": 0.284,
+    "graduate": 0.165
+   },
+   "education_missing_pct": 3.0456852791878175,
+   "vocational_training_pct": 15.736040609137056,
+   "existing_skills": {
+    "none": 0.528,
+    "driving": 0.218,
+    "masonry": 0.117,
+    "electrical repair": 0.096,
+    "weaving": 0.015,
+    "tailoring": 0.013,
+    "animal care": 0.013
+   },
+   "female_headed_pct": 13.705583756345177,
+   "regions": {
+    "East": 0.315,
+    "South": 0.299,
+    "North": 0.239,
+    "Central": 0.147
+   },
+   "confidence": {
+    "mean_assignment_margin": 0.2556617514346765,
+    "atypical_pct": 1.2690355329949239,
+    "clusterwise_stability_jaccard": 0.8808778752644179
+   },
+   "mean_entropy": 0.26289253388610806
+  },
+  {
+   "group": 4,
+   "name": "Handicraft + Tailoring",
+   "households": 250,
+   "pct_households": 10.416666666666668,
+   "dominant_activities": [
+    "handicraft"
+   ],
+   "secondary_activities": [
+    "tailoring"
+   ],
+   "distinguishing_activities": [
+    "handicraft",
+    "tailoring"
+   ],
+   "activity_prevalence": {
+    "crop_farming": 0.036,
+    "agri_labour": 0.276,
+    "dairy": 0.008,
+    "small_livestock": 0.048,
+    "fishing": 0.032,
+    "forest_produce": 0.052,
+    "construction_labour": 0.064,
+    "nonfarm_casual": 0.076,
+    "public_works": 0.088,
+    "petty_trade": 0.224,
+    "handicraft": 0.96,
+    "tailoring": 0.4,
+    "transport": 0.012,
+    "repair_services": 0.028,
+    "salaried": 0.028
+   },
+   "activity_lift": {
+    "crop_farming": 0.109,
+    "agri_labour": 0.532,
+    "dairy": 0.042,
+    "small_livestock": 0.206,
+    "fishing": 0.241,
+    "forest_produce": 0.353,
+    "construction_labour": 0.277,
+    "nonfarm_casual": 0.592,
+    "public_works": 0.424,
+    "petty_trade": 1.376,
+    "handicraft": 42.122,
+    "tailoring": 10.118,
+    "transport": 0.122,
+    "repair_services": 0.331,
+    "salaried": 0.365
+   },
+   "mean_effort_share": {
+    "crop_farming": 0.0116,
+    "agri_labour": 0.0603,
+    "dairy": 0.0022,
+    "small_livestock": 0.0134,
+    "fishing": 0.0077,
+    "forest_produce": 0.0074,
+    "construction_labour": 0.0139,
+    "nonfarm_casual": 0.015,
+    "public_works": 0.0078,
+    "petty_trade": 0.1064,
+    "handicraft": 0.5645,
+    "tailoring": 0.1557,
+    "transport": 0.0054,
+    "repair_services": 0.0115,
+    "salaried": 0.0172
+   },
+   "income_share_mean": {
+    "crop_farming": 0.0108,
+    "agri_labour": 0.0599,
+    "dairy": 0.0027,
+    "small_livestock": 0.0147,
+    "fishing": 0.0073,
+    "forest_produce": 0.0066,
+    "construction_labour": 0.0139,
+    "nonfarm_casual": 0.0172,
+    "public_works": 0.0078,
+    "petty_trade": 0.1049,
+    "handicraft": 0.5698,
+    "tailoring": 0.151,
+    "transport": 0.0049,
+    "repair_services": 0.0105,
+    "salaried": 0.0181
+   },
+   "income_data_households": 210,
+   "top_combinations": [
+    {
+     "activities": [
+      "handicraft"
+     ],
+     "households": 54,
+     "pct": 21.6
+    },
+    {
+     "activities": [
+      "handicraft",
+      "tailoring"
+     ],
+     "households": 31,
+     "pct": 12.4
+    },
+    {
+     "activities": [
+      "agri_labour",
+      "handicraft"
+     ],
+     "households": 20,
+     "pct": 8.0
+    },
+    {
+     "activities": [
+      "handicraft",
+      "petty_trade"
+     ],
+     "households": 16,
+     "pct": 6.4
+    },
+    {
+     "activities": [
+      "handicraft",
+      "petty_trade",
+      "tailoring"
+     ],
+     "households": 15,
+     "pct": 6.0
+    }
+   ],
+   "top_pairs": [
+    {
+     "activities": [
+      "handicraft",
+      "tailoring"
+     ],
+     "households": 90,
+     "pct": 36.0
+    },
+    {
+     "activities": [
+      "agri_labour",
+      "handicraft"
+     ],
+     "households": 68,
+     "pct": 27.2
+    },
+    {
+     "activities": [
+      "handicraft",
+      "petty_trade"
+     ],
+     "households": 56,
+     "pct": 22.4
+    },
+    {
+     "activities": [
+      "agri_labour",
+      "tailoring"
+     ],
+     "households": 24,
+     "pct": 9.6
+    },
+    {
+     "activities": [
+      "petty_trade",
+      "tailoring"
+     ],
+     "households": 24,
+     "pct": 9.6
+    }
+   ],
+   "mean_activities": 2.332,
+   "mean_months_by_activity": {
+    "crop_farming": 6.3,
+    "agri_labour": 4.3,
+    "dairy": 10.5,
+    "small_livestock": 10.4,
+    "fishing": 7.6,
+    "forest_produce": 3.5,
+    "construction_labour": 4.1,
+    "nonfarm_casual": 2.5,
+    "public_works": 1.5,
+    "petty_trade": 10.2,
+    "handicraft": 9.2,
+    "tailoring": 8.0,
+    "transport": 10.7,
+    "repair_services": 8.6,
+    "salaried": 11.9
+   },
+   "seasonal_migration_pct": 14.399999999999999,
+   "mgnrega_participation_pct": 8.799999999999999,
+   "education_distribution": {
+    "none": 0.016,
+    "primary": 0.076,
+    "middle": 0.22,
+    "secondary": 0.312,
+    "higher_secondary": 0.228,
+    "graduate": 0.148
+   },
+   "education_missing_pct": 2.0,
+   "vocational_training_pct": 18.4,
+   "existing_skills": {
+    "weaving": 0.568,
+    "none": 0.372,
+    "masonry": 0.032,
+    "tailoring": 0.028
+   },
+   "female_headed_pct": 14.399999999999999,
+   "regions": {
+    "South": 0.416,
+    "East": 0.28,
+    "North": 0.204,
+    "Central": 0.1
+   },
+   "confidence": {
+    "mean_assignment_margin": 0.39598171961610673,
+    "atypical_pct": 0.0,
+    "clusterwise_stability_jaccard": 0.970855794193604
+   },
+   "mean_entropy": 0.24224336709697208
+  },
+  {
+   "group": 5,
+   "name": "Fishing",
+   "households": 230,
+   "pct_households": 9.583333333333334,
+   "dominant_activities": [
+    "fishing"
+   ],
+   "secondary_activities": [
+    "nonfarm_casual"
+   ],
+   "distinguishing_activities": [
+    "fishing",
+    "nonfarm_casual"
+   ],
+   "activity_prevalence": {
+    "crop_farming": 0.0261,
+    "agri_labour": 0.3652,
+    "dairy": 0.0435,
+    "small_livestock": 0.0174,
+    "fishing": 1.0,
+    "forest_produce": 0.0783,
+    "construction_labour": 0.0478,
+    "nonfarm_casual": 0.2826,
+    "public_works": 0.0522,
+    "petty_trade": 0.1478,
+    "handicraft": 0.0348,
+    "tailoring": 0.0304,
+    "transport": 0.0087,
+    "repair_services": 0.0435,
+    "salaried": 0.0261
+   },
+   "activity_lift": {
+    "crop_farming": 0.08,
+    "agri_labour": 0.72,
+    "dairy": 0.232,
+    "small_livestock": 0.074,
+    "fishing": 34.444,
+    "forest_produce": 0.544,
+    "construction_labour": 0.207,
+    "nonfarm_casual": 2.666,
+    "public_works": 0.248,
+    "petty_trade": 0.862,
+    "handicraft": 0.269,
+    "tailoring": 0.371,
+    "transport": 0.089,
+    "repair_services": 0.527,
+    "salaried": 0.341
+   },
+   "mean_effort_share": {
+    "crop_farming": 0.0121,
+    "agri_labour": 0.0872,
+    "dairy": 0.0199,
+    "small_livestock": 0.005,
+    "fishing": 0.6401,
+    "forest_produce": 0.0136,
+    "construction_labour": 0.0122,
+    "nonfarm_casual": 0.0637,
+    "public_works": 0.0054,
+    "petty_trade": 0.0734,
+    "handicraft": 0.0134,
+    "tailoring": 0.0116,
+    "transport": 0.0031,
+    "repair_services": 0.0237,
+    "salaried": 0.0155
+   },
+   "income_share_mean": {
+    "crop_farming": 0.0131,
+    "agri_labour": 0.0838,
+    "dairy": 0.0181,
+    "small_livestock": 0.0036,
+    "fishing": 0.6473,
+    "forest_produce": 0.0137,
+    "construction_labour": 0.0124,
+    "nonfarm_casual": 0.0655,
+    "public_works": 0.0039,
+    "petty_trade": 0.0664,
+    "handicraft": 0.0162,
+    "tailoring": 0.0099,
+    "transport": 0.0021,
+    "repair_services": 0.0255,
+    "salaried": 0.0187
+   },
+   "income_data_households": 191,
+   "top_combinations": [
+    {
+     "activities": [
+      "fishing"
+     ],
+     "households": 66,
+     "pct": 28.7
+    },
+    {
+     "activities": [
+      "agri_labour",
+      "fishing"
+     ],
+     "households": 24,
+     "pct": 10.4
+    },
+    {
+     "activities": [
+      "fishing",
+      "nonfarm_casual"
+     ],
+     "households": 21,
+     "pct": 9.1
+    },
+    {
+     "activities": [
+      "agri_labour",
+      "fishing",
+      "nonfarm_casual"
+     ],
+     "households": 18,
+     "pct": 7.8
+    },
+    {
+     "activities": [
+      "fishing",
+      "petty_trade"
+     ],
+     "households": 9,
+     "pct": 3.9
+    }
+   ],
+   "top_pairs": [
+    {
+     "activities": [
+      "agri_labour",
+      "fishing"
+     ],
+     "households": 84,
+     "pct": 36.5
+    },
+    {
+     "activities": [
+      "fishing",
+      "nonfarm_casual"
+     ],
+     "households": 65,
+     "pct": 28.3
+    },
+    {
+     "activities": [
+      "fishing",
+      "petty_trade"
+     ],
+     "households": 34,
+     "pct": 14.8
+    },
+    {
+     "activities": [
+      "agri_labour",
+      "nonfarm_casual"
+     ],
+     "households": 32,
+     "pct": 13.9
+    },
+    {
+     "activities": [
+      "fishing",
+      "forest_produce"
+     ],
+     "households": 18,
+     "pct": 7.8
+    }
+   ],
+   "mean_activities": 2.2043478260869565,
+   "mean_months_by_activity": {
+    "crop_farming": 8.8,
+    "agri_labour": 3.8,
+    "dairy": 11.1,
+    "small_livestock": 8.2,
+    "fishing": 7.1,
+    "forest_produce": 3.7,
+    "construction_labour": 3.5,
+    "nonfarm_casual": 3.0,
+    "public_works": 1.7,
+    "petty_trade": 9.7,
+    "handicraft": 8.0,
+    "tailoring": 8.4,
+    "transport": 9.0,
+    "repair_services": 10.3,
+    "salaried": 12.0
+   },
+   "seasonal_migration_pct": 13.91304347826087,
+   "mgnrega_participation_pct": 5.217391304347826,
+   "education_distribution": {
+    "none": 0.035,
+    "primary": 0.074,
+    "middle": 0.204,
+    "secondary": 0.3,
+    "higher_secondary": 0.235,
+    "graduate": 0.152
+   },
+   "education_missing_pct": 1.3043478260869565,
+   "vocational_training_pct": 10.869565217391305,
+   "existing_skills": {
+    "none": 0.917,
+    "masonry": 0.026,
+    "electrical repair": 0.017,
+    "weaving": 0.017,
+    "tailoring": 0.017,
+    "animal care": 0.004
+   },
+   "female_headed_pct": 11.73913043478261,
+   "regions": {
+    "East": 0.522,
+    "North": 0.23,
+    "South": 0.135,
+    "Central": 0.113
+   },
+   "confidence": {
+    "mean_assignment_margin": 0.43427917995085835,
+    "atypical_pct": 0.0,
+    "clusterwise_stability_jaccard": 0.9509907666974076
+   },
+   "mean_entropy": 0.2162330077475921
+  }
+ ],
+ "recommendations": [
+  {
+   "group": 0,
+   "name": "Farm labour + Construction + MGNREGA work",
+   "recommendations": [
+    {
+     "nqr_id": 13213,
+     "qualification": "Tractor Operator",
+     "nqr_code": "QG-04-AG-03565-2025-V2-ASCI",
+     "nsqf_level": 4.0,
+     "sector": "Agriculture",
+     "awarding_body": "Agriculture Skill Council of India (ASCI)",
+     "occupation": "Tractor Operator, Farm (Farm Machinery, Equipment Operation and Maintenance)",
+     "hours": 390.0,
+     "entry_requirement": "Class 10 (lowest option listed; some options also need experience)",
+     "eligible_household_share": 0.687,
+     "valid_till": "18/02/2028",
+     "currently_valid_on_nqr": true,
+     "validity_note": null,
+     "source_url": "https://www.nqr.gov.in/qualifications/13213",
+     "retrieved_on": "2026-11-23",
+     "activity": "agri_labour",
+     "activity_label": "Farm labour",
+     "relation": "strengthen",
+     "reason": "94% of households in this group practise farm labour (dominant activity); this qualification builds skill in that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "high",
+     "estimated_trainee_households": 591,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 11992,
+     "qualification": "Repair and Maintenance Technician (Farm Machinery)",
+     "nqr_code": "QG-04-AG-02609-2024-V2-ASCI",
+     "nsqf_level": 4.0,
+     "sector": "Agriculture",
+     "awarding_body": "Agriculture Skill Council of India (ASCI)",
+     "occupation": "Farm Machinery, Equipment Operation and maintenance (Farm Machinery Operators, Other)",
+     "hours": 390.0,
+     "entry_requirement": "Class 10 (lowest option listed; some options also need experience)",
+     "eligible_household_share": 0.687,
+     "valid_till": "30/05/2027",
+     "currently_valid_on_nqr": true,
+     "validity_note": null,
+     "source_url": "https://www.nqr.gov.in/qualifications/11992",
+     "retrieved_on": "2026-11-23",
+     "activity": "agri_labour",
+     "activity_label": "Farm labour",
+     "relation": "value_add",
+     "reason": "94% of households in this group practise farm labour (dominant activity); this qualification adds value to that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "high",
+     "estimated_trainee_households": 591,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 10792,
+     "qualification": "Assistant Tractor Operator",
+     "nqr_code": "QG-02-AG-01012-2023-V1-ASCI",
+     "nsqf_level": 2.0,
+     "sector": "Agriculture",
+     "awarding_body": "Agriculture Skill Council of India (ASCI)",
+     "occupation": "Farm Machinery, Equipment Operation and maintenance",
+     "hours": 210.0,
+     "entry_requirement": "No formal education required (one listed option)",
+     "eligible_household_share": 1.0010000000000001,
+     "valid_till": "29/09/2026",
+     "currently_valid_on_nqr": false,
+     "validity_note": "Validity on NQR ended 29/09/2026; check NQR for a newer version before use.",
+     "source_url": "https://www.nqr.gov.in/qualifications/10792",
+     "retrieved_on": "2026-11-23",
+     "activity": "agri_labour",
+     "activity_label": "Farm labour",
+     "relation": "strengthen",
+     "reason": "94% of households in this group practise farm labour (dominant activity); this qualification builds skill in that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "medium",
+     "estimated_trainee_households": 591,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 13819,
+     "qualification": "Rural Mason",
+     "nqr_code": "QG-3.5-CO-03962-2025-V2-CSDCI",
+     "nsqf_level": 3.5,
+     "sector": "Construction",
+     "awarding_body": "Construction Skill Development Council of India (CSDCI)",
+     "occupation": "Masonry-Rural",
+     "hours": 780.0,
+     "entry_requirement": "Class 8 (lowest option listed; some options also need experience)",
+     "eligible_household_share": 0.889,
+     "valid_till": "30/04/2028",
+     "currently_valid_on_nqr": true,
+     "validity_note": null,
+     "source_url": "https://www.nqr.gov.in/qualifications/13819",
+     "retrieved_on": "2026-11-23",
+     "activity": "construction_labour",
+     "activity_label": "Construction",
+     "relation": "strengthen",
+     "reason": "58% of households in this group practise construction (secondary activity); this qualification builds skill in that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "high",
+     "estimated_trainee_households": 363,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 13770,
+     "qualification": "Helper Electrician",
+     "nqr_code": "QG-02-CO-03950-2025-V2-CSDCI",
+     "nsqf_level": 2.0,
+     "sector": "Construction",
+     "awarding_body": "Construction Skill Development Council of India (CSDCI)",
+     "occupation": "Construction Electrical Works",
+     "hours": 270.0,
+     "entry_requirement": "No formal education required (one listed option)",
+     "eligible_household_share": 1.0010000000000001,
+     "valid_till": "30/04/2028",
+     "currently_valid_on_nqr": true,
+     "validity_note": null,
+     "source_url": "https://www.nqr.gov.in/qualifications/13770",
+     "retrieved_on": "2026-11-23",
+     "activity": "construction_labour",
+     "activity_label": "Construction",
+     "relation": "value_add",
+     "reason": "58% of households in this group practise construction (secondary activity); this qualification adds value to that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "high",
+     "estimated_trainee_households": 363,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 13772,
+     "qualification": "Assistant Electrician",
+     "nqr_code": "QG-03-CO-03951-2025-V2-CSDCI",
+     "nsqf_level": 3.0,
+     "sector": "Construction",
+     "awarding_body": "Construction Skill Development Council of India (CSDCI)",
+     "occupation": "Construction Electrical Works",
+     "hours": 390.0,
+     "entry_requirement": "Class 5 (lowest option listed; some options also need experience)",
+     "eligible_household_share": 0.98,
+     "valid_till": "30/04/2028",
+     "currently_valid_on_nqr": true,
+     "validity_note": null,
+     "source_url": "https://www.nqr.gov.in/qualifications/13772",
+     "retrieved_on": "2026-11-23",
+     "activity": "construction_labour",
+     "activity_label": "Construction",
+     "relation": "value_add",
+     "reason": "58% of households in this group practise construction (secondary activity); this qualification adds value to that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "high",
+     "estimated_trainee_households": 363,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 10754,
+     "qualification": "Micro-Irrigation Field Assistant",
+     "nqr_code": "QG-02-AG-01017-2023-V1-ASCI",
+     "nsqf_level": 2.0,
+     "sector": "Agriculture",
+     "awarding_body": "Agriculture Skill Council of India (ASCI)",
+     "occupation": "Precision Farming",
+     "hours": 210.0,
+     "entry_requirement": "No formal education required (one listed option)",
+     "eligible_household_share": 1.0010000000000001,
+     "valid_till": "29/09/2026",
+     "currently_valid_on_nqr": false,
+     "validity_note": "Validity on NQR ended 29/09/2026; check NQR for a newer version before use.",
+     "source_url": "https://www.nqr.gov.in/qualifications/10754",
+     "retrieved_on": "2026-11-23",
+     "activity": "public_works",
+     "activity_label": "MGNREGA work",
+     "relation": "diversify",
+     "reason": "51% of households in this group practise mgnrega work (secondary activity); this qualification offers an alternative to that work.",
+     "evidence_status": "Needs local validation",
+     "confidence": "low",
+     "estimated_trainee_households": 323,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 9796,
+     "qualification": "Assistant Mason",
+     "nqr_code": "QG-03-CO-00793-2023-V2-CSDCI",
+     "nsqf_level": 3.0,
+     "sector": "Construction",
+     "awarding_body": "Construction Skill Development Council of India (CSDCI)",
+     "occupation": "Masonry",
+     "hours": 360.0,
+     "entry_requirement": "Class 5 (lowest option listed; some options also need experience)",
+     "eligible_household_share": 0.98,
+     "valid_till": "31/08/2026",
+     "currently_valid_on_nqr": false,
+     "validity_note": "Validity on NQR ended 31/08/2026; check NQR for a newer version before use.",
+     "source_url": "https://www.nqr.gov.in/qualifications/9796",
+     "retrieved_on": "2026-11-23",
+     "activity": null,
+     "activity_label": null,
+     "relation": "diversify",
+     "reason": "Members are idle or migrate for part of the year; an off-season skill may add income. Local demand for this trade is not observed in the data.",
+     "evidence_status": "Needs local validation",
+     "confidence": "low",
+     "estimated_trainee_households": null,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    }
+   ],
+   "skill_gaps": [
+    {
+     "gap": "Only 14% of households report any vocational training",
+     "implication": "Most members would be first-time trainees; Recognition of Prior Learning can certify existing skill."
+    },
+    {
+     "gap": "43% of households migrate seasonally",
+     "implication": "Schedule short courses in the months members are at home."
+    },
+    {
+     "gap": "Main activities last only part of the year: Farm labour",
+     "implication": "A complementary off-season skill could fill idle months (local demand must be checked)."
+    }
+   ],
+   "missing_information": [
+    "wages and earnings levels",
+    "local labour-market demand",
+    "training-centre availability"
+   ],
+   "disclaimer": "Recommendations are planning aids based on livelihood patterns. They do not guarantee employment or income."
+  },
+  {
+   "group": 1,
+   "name": "Dairy + Crop farming",
+   "recommendations": [
+    {
+     "nqr_id": 13350,
+     "qualification": "Dairy Worker",
+     "nqr_code": "QG-2.5-AG-03543-2025-V2-ASCI",
+     "nsqf_level": 2.5,
+     "sector": "Agriculture",
+     "awarding_body": "Agriculture Skill Council of India (ASCI)",
+     "occupation": "Dairy Farm Worker, General/Dairy Worker",
+     "hours": 240.0,
+     "entry_requirement": "Class 5 (lowest option listed; some options also need experience)",
+     "eligible_household_share": 0.995,
+     "valid_till": "18/02/2028",
+     "currently_valid_on_nqr": true,
+     "validity_note": null,
+     "source_url": "https://www.nqr.gov.in/qualifications/13350",
+     "retrieved_on": "2026-11-23",
+     "activity": "dairy",
+     "activity_label": "Dairy",
+     "relation": "strengthen",
+     "reason": "81% of households in this group practise dairy (dominant activity); this qualification builds skill in that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "high",
+     "estimated_trainee_households": 387,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 13349,
+     "qualification": "Dairy Farmer - Entrepreneur",
+     "nqr_code": "QG-04-AG-03544-2025-V2-ASCI",
+     "nsqf_level": 4.0,
+     "sector": "Agriculture",
+     "awarding_body": "Agriculture Skill Council of India (ASCI)",
+     "occupation": "Farmer, Dairy/Dairy Farmer/Entrepreneur",
+     "hours": 390.0,
+     "entry_requirement": "Class 10 (lowest option listed; some options also need experience)",
+     "eligible_household_share": 0.714,
+     "valid_till": "18/02/2028",
+     "currently_valid_on_nqr": true,
+     "validity_note": null,
+     "source_url": "https://www.nqr.gov.in/qualifications/13349",
+     "retrieved_on": "2026-11-23",
+     "activity": "dairy",
+     "activity_label": "Dairy",
+     "relation": "value_add",
+     "reason": "81% of households in this group practise dairy (dominant activity); this qualification adds value to that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "high",
+     "estimated_trainee_households": 387,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 12981,
+     "qualification": "Livestock Service Provider",
+     "nqr_code": "QG-04-AG-03413-2024-V2-ASCI",
+     "nsqf_level": 4.0,
+     "sector": "Agriculture",
+     "awarding_body": "Agriculture Skill Council of India (ASCI)",
+     "occupation": "Agriculture Information Management (Livestock Health Management)",
+     "hours": 540.0,
+     "entry_requirement": "Class 10 (lowest option listed; some options also need experience)",
+     "eligible_household_share": 0.714,
+     "valid_till": "26/11/2027",
+     "currently_valid_on_nqr": true,
+     "validity_note": null,
+     "source_url": "https://www.nqr.gov.in/qualifications/12981",
+     "retrieved_on": "2026-11-23",
+     "activity": "dairy",
+     "activity_label": "Dairy",
+     "relation": "value_add",
+     "reason": "81% of households in this group practise dairy (dominant activity); this qualification adds value to that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "high",
+     "estimated_trainee_households": 387,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 13360,
+     "qualification": "Organic Grower",
+     "nqr_code": "QG-04-AG-03540-2025-V2-ASCI",
+     "nsqf_level": 4.0,
+     "sector": "Agriculture",
+     "awarding_body": "Agriculture Skill Council of India (ASCI)",
+     "occupation": "Cultivator, Crop",
+     "hours": 390.0,
+     "entry_requirement": "Class 10 (lowest option listed; some options also need experience)",
+     "eligible_household_share": 0.714,
+     "valid_till": "18/02/2028",
+     "currently_valid_on_nqr": true,
+     "validity_note": null,
+     "source_url": "https://www.nqr.gov.in/qualifications/13360",
+     "retrieved_on": "2026-11-23",
+     "activity": "crop_farming",
+     "activity_label": "Crop farming",
+     "relation": "strengthen",
+     "reason": "92% of households in this group practise crop farming (dominant activity); this qualification builds skill in that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "high",
+     "estimated_trainee_households": 441,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 13210,
+     "qualification": "Micro-Irrigation Technician",
+     "nqr_code": "QG-04-AG-03566-2025-V2-ASCI",
+     "nsqf_level": 4.0,
+     "sector": "Agriculture",
+     "awarding_body": "Agriculture Skill Council of India (ASCI)",
+     "occupation": "Precision Farming",
+     "hours": 390.0,
+     "entry_requirement": "Class 10 (lowest option listed; some options also need experience)",
+     "eligible_household_share": 0.714,
+     "valid_till": "18/02/2028",
+     "currently_valid_on_nqr": true,
+     "validity_note": null,
+     "source_url": "https://www.nqr.gov.in/qualifications/13210",
+     "retrieved_on": "2026-11-23",
+     "activity": "crop_farming",
+     "activity_label": "Crop farming",
+     "relation": "strengthen",
+     "reason": "92% of households in this group practise crop farming (dominant activity); this qualification builds skill in that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "high",
+     "estimated_trainee_households": 441,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 10755,
+     "qualification": "Organic Cultivator (Small Unit)",
+     "nqr_code": "QG-02-AG-00999-2023-V1-ASCI",
+     "nsqf_level": 2.0,
+     "sector": "Agriculture",
+     "awarding_body": "Agriculture Skill Council of India (ASCI)",
+     "occupation": "Farm Management",
+     "hours": 210.0,
+     "entry_requirement": "No formal education required (one listed option)",
+     "eligible_household_share": 1.0010000000000001,
+     "valid_till": "29/09/2026",
+     "currently_valid_on_nqr": false,
+     "validity_note": "Validity on NQR ended 29/09/2026; check NQR for a newer version before use.",
+     "source_url": "https://www.nqr.gov.in/qualifications/10755",
+     "retrieved_on": "2026-11-23",
+     "activity": "crop_farming",
+     "activity_label": "Crop farming",
+     "relation": "strengthen",
+     "reason": "92% of households in this group practise crop farming (dominant activity); this qualification builds skill in that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "medium",
+     "estimated_trainee_households": 441,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    }
+   ],
+   "skill_gaps": [
+    {
+     "gap": "Only 15% of households report any vocational training",
+     "implication": "Most members would be first-time trainees; Recognition of Prior Learning can certify existing skill."
+    }
+   ],
+   "missing_information": [
+    "wages and earnings levels",
+    "local labour-market demand",
+    "training-centre availability"
+   ],
+   "disclaimer": "Recommendations are planning aids based on livelihood patterns. They do not guarantee employment or income."
+  },
+  {
+   "group": 2,
+   "name": "Small livestock + Crop farming + Forest produce",
+   "recommendations": [
+    {
+     "nqr_id": 12994,
+     "qualification": "Poultry Farm Worker",
+     "nqr_code": "QG-03-AG-03418-2024-V2-ASCI",
+     "nsqf_level": 3.0,
+     "sector": "Agriculture",
+     "awarding_body": "Agriculture Skill Council of India (ASCI)",
+     "occupation": "Poultry Producers (Poultry Farming)",
+     "hours": 270.0,
+     "entry_requirement": "Class 5 (lowest option listed; some options also need experience)",
+     "eligible_household_share": 0.988,
+     "valid_till": "26/11/2027",
+     "currently_valid_on_nqr": true,
+     "validity_note": null,
+     "source_url": "https://www.nqr.gov.in/qualifications/12994",
+     "retrieved_on": "2026-11-23",
+     "activity": "small_livestock",
+     "activity_label": "Small livestock",
+     "relation": "strengthen",
+     "reason": "92% of households in this group practise small livestock (dominant activity); this qualification builds skill in that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "high",
+     "estimated_trainee_households": 384,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 13356,
+     "qualification": "Small Poultry Farmer",
+     "nqr_code": "QG-04-AG-03546-2025-V2-ASCI",
+     "nsqf_level": 4.0,
+     "sector": "Agriculture",
+     "awarding_body": "Agriculture Skill Council of India (ASCI)",
+     "occupation": "Farmer, Poultry/Broiler Farm Supervisor",
+     "hours": 390.0,
+     "entry_requirement": "Class 10 (lowest option listed; some options also need experience)",
+     "eligible_household_share": 0.723,
+     "valid_till": "18/02/2028",
+     "currently_valid_on_nqr": true,
+     "validity_note": null,
+     "source_url": "https://www.nqr.gov.in/qualifications/13356",
+     "retrieved_on": "2026-11-23",
+     "activity": "small_livestock",
+     "activity_label": "Small livestock",
+     "relation": "value_add",
+     "reason": "92% of households in this group practise small livestock (dominant activity); this qualification adds value to that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "high",
+     "estimated_trainee_households": 384,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 12981,
+     "qualification": "Livestock Service Provider",
+     "nqr_code": "QG-04-AG-03413-2024-V2-ASCI",
+     "nsqf_level": 4.0,
+     "sector": "Agriculture",
+     "awarding_body": "Agriculture Skill Council of India (ASCI)",
+     "occupation": "Agriculture Information Management (Livestock Health Management)",
+     "hours": 540.0,
+     "entry_requirement": "Class 10 (lowest option listed; some options also need experience)",
+     "eligible_household_share": 0.723,
+     "valid_till": "26/11/2027",
+     "currently_valid_on_nqr": true,
+     "validity_note": null,
+     "source_url": "https://www.nqr.gov.in/qualifications/12981",
+     "retrieved_on": "2026-11-23",
+     "activity": "small_livestock",
+     "activity_label": "Small livestock",
+     "relation": "value_add",
+     "reason": "92% of households in this group practise small livestock (dominant activity); this qualification adds value to that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "high",
+     "estimated_trainee_households": 384,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 13360,
+     "qualification": "Organic Grower",
+     "nqr_code": "QG-04-AG-03540-2025-V2-ASCI",
+     "nsqf_level": 4.0,
+     "sector": "Agriculture",
+     "awarding_body": "Agriculture Skill Council of India (ASCI)",
+     "occupation": "Cultivator, Crop",
+     "hours": 390.0,
+     "entry_requirement": "Class 10 (lowest option listed; some options also need experience)",
+     "eligible_household_share": 0.723,
+     "valid_till": "18/02/2028",
+     "currently_valid_on_nqr": true,
+     "validity_note": null,
+     "source_url": "https://www.nqr.gov.in/qualifications/13360",
+     "retrieved_on": "2026-11-23",
+     "activity": "crop_farming",
+     "activity_label": "Crop farming",
+     "relation": "strengthen",
+     "reason": "47% of households in this group practise crop farming (secondary activity); this qualification builds skill in that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "high",
+     "estimated_trainee_households": 196,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 13210,
+     "qualification": "Micro-Irrigation Technician",
+     "nqr_code": "QG-04-AG-03566-2025-V2-ASCI",
+     "nsqf_level": 4.0,
+     "sector": "Agriculture",
+     "awarding_body": "Agriculture Skill Council of India (ASCI)",
+     "occupation": "Precision Farming",
+     "hours": 390.0,
+     "entry_requirement": "Class 10 (lowest option listed; some options also need experience)",
+     "eligible_household_share": 0.723,
+     "valid_till": "18/02/2028",
+     "currently_valid_on_nqr": true,
+     "validity_note": null,
+     "source_url": "https://www.nqr.gov.in/qualifications/13210",
+     "retrieved_on": "2026-11-23",
+     "activity": "crop_farming",
+     "activity_label": "Crop farming",
+     "relation": "strengthen",
+     "reason": "47% of households in this group practise crop farming (secondary activity); this qualification builds skill in that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "high",
+     "estimated_trainee_households": 196,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 10755,
+     "qualification": "Organic Cultivator (Small Unit)",
+     "nqr_code": "QG-02-AG-00999-2023-V1-ASCI",
+     "nsqf_level": 2.0,
+     "sector": "Agriculture",
+     "awarding_body": "Agriculture Skill Council of India (ASCI)",
+     "occupation": "Farm Management",
+     "hours": 210.0,
+     "entry_requirement": "No formal education required (one listed option)",
+     "eligible_household_share": 1.0,
+     "valid_till": "29/09/2026",
+     "currently_valid_on_nqr": false,
+     "validity_note": "Validity on NQR ended 29/09/2026; check NQR for a newer version before use.",
+     "source_url": "https://www.nqr.gov.in/qualifications/10755",
+     "retrieved_on": "2026-11-23",
+     "activity": "crop_farming",
+     "activity_label": "Crop farming",
+     "relation": "strengthen",
+     "reason": "47% of households in this group practise crop farming (secondary activity); this qualification builds skill in that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "medium",
+     "estimated_trainee_households": 196,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 14071,
+     "qualification": "Forest Nursery Raiser",
+     "nqr_code": "QG-04-AG-03922-2025-V2-ASCI",
+     "nsqf_level": 4.0,
+     "sector": "Agriculture",
+     "awarding_body": "Agriculture Skill Council of India (ASCI)",
+     "occupation": "Nurseryman",
+     "hours": 390.0,
+     "entry_requirement": "Class 10 (lowest option listed; some options also need experience)",
+     "eligible_household_share": 0.723,
+     "valid_till": "30/04/2028",
+     "currently_valid_on_nqr": true,
+     "validity_note": null,
+     "source_url": "https://www.nqr.gov.in/qualifications/14071",
+     "retrieved_on": "2026-11-23",
+     "activity": "forest_produce",
+     "activity_label": "Forest produce",
+     "relation": "strengthen",
+     "reason": "34% of households in this group practise forest produce (secondary activity); this qualification builds skill in that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "high",
+     "estimated_trainee_households": 142,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 13324,
+     "qualification": "Bamboo Cultivator",
+     "nqr_code": "QG-03-AG-03533-2025-V2-ASCI",
+     "nsqf_level": 3.0,
+     "sector": "Agriculture",
+     "awarding_body": "Agriculture Skill Council of India (ASCI)",
+     "occupation": "Bamboo Grower",
+     "hours": 270.0,
+     "entry_requirement": "Class 8 (lowest option listed; some options also need experience)",
+     "eligible_household_share": 0.926,
+     "valid_till": "18/02/2028",
+     "currently_valid_on_nqr": true,
+     "validity_note": null,
+     "source_url": "https://www.nqr.gov.in/qualifications/13324",
+     "retrieved_on": "2026-11-23",
+     "activity": "forest_produce",
+     "activity_label": "Forest produce",
+     "relation": "value_add",
+     "reason": "34% of households in this group practise forest produce (secondary activity); this qualification adds value to that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "high",
+     "estimated_trainee_households": 142,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 12604,
+     "qualification": "Essentials of Bamboo and Cane Craft",
+     "nqr_code": "QG-02-HC-03268-2024-V1-RUDSETI",
+     "nsqf_level": 2.0,
+     "sector": "Handicrafts & Carpets",
+     "awarding_body": "National Academy of RUDSETI, Karnataka",
+     "occupation": "Bamboo& & cane Craft Maker",
+     "hours": 105.0,
+     "entry_requirement": "Ability to read and write",
+     "eligible_household_share": 0.988,
+     "valid_till": "21/10/2027",
+     "currently_valid_on_nqr": true,
+     "validity_note": null,
+     "source_url": "https://www.nqr.gov.in/qualifications/12604",
+     "retrieved_on": "2026-11-23",
+     "activity": "forest_produce",
+     "activity_label": "Forest produce",
+     "relation": "value_add",
+     "reason": "34% of households in this group practise forest produce (secondary activity); this qualification adds value to that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "high",
+     "estimated_trainee_households": 142,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    }
+   ],
+   "skill_gaps": [
+    {
+     "gap": "Only 10% of households report any vocational training",
+     "implication": "Most members would be first-time trainees; Recognition of Prior Learning can certify existing skill."
+    }
+   ],
+   "missing_information": [
+    "wages and earnings levels",
+    "local labour-market demand",
+    "training-centre availability"
+   ],
+   "disclaimer": "Recommendations are planning aids based on livelihood patterns. They do not guarantee employment or income."
+  },
+  {
+   "group": 3,
+   "name": "Mixed: Small trade, Driving, Repair services",
+   "recommendations": [
+    {
+     "nqr_id": 12577,
+     "qualification": "Retail Store Operations Assistant",
+     "nqr_code": "QG-02-OR-03320-2024-V2-RASCI",
+     "nsqf_level": 2.0,
+     "sector": "Retail",
+     "awarding_body": "Retailers Association Skill Council of India (RASCI)",
+     "occupation": "Store Operations",
+     "hours": 330.0,
+     "entry_requirement": "Class 8 (lowest option listed; some options also need experience)",
+     "eligible_household_share": 0.956,
+     "valid_till": "22/10/2027",
+     "currently_valid_on_nqr": true,
+     "validity_note": null,
+     "source_url": "https://www.nqr.gov.in/qualifications/12577",
+     "retrieved_on": "2026-11-23",
+     "activity": "petty_trade",
+     "activity_label": "Small trade",
+     "relation": "strengthen",
+     "reason": "47% of households in this group practise small trade (secondary activity); this qualification builds skill in that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "high",
+     "estimated_trainee_households": 184,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 12569,
+     "qualification": "Retail Sales Assistant",
+     "nqr_code": "QG-03-OR-03322-2024-V2-RASCI",
+     "nsqf_level": 3.0,
+     "sector": "Retail",
+     "awarding_body": "Retailers Association Skill Council of India (RASCI)",
+     "occupation": "Store Operations",
+     "hours": 390.0,
+     "entry_requirement": "Class 10 (lowest option listed; some options also need experience)",
+     "eligible_household_share": 0.771,
+     "valid_till": "22/10/2027",
+     "currently_valid_on_nqr": true,
+     "validity_note": null,
+     "source_url": "https://www.nqr.gov.in/qualifications/12569",
+     "retrieved_on": "2026-11-23",
+     "activity": "petty_trade",
+     "activity_label": "Small trade",
+     "relation": "strengthen",
+     "reason": "47% of households in this group practise small trade (secondary activity); this qualification builds skill in that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "high",
+     "estimated_trainee_households": 184,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 10002,
+     "qualification": "E-commerce Micro Entrepreneur",
+     "nqr_code": "QG-04-TW-01358-2023-V1-LSC",
+     "nsqf_level": 4.0,
+     "sector": "Transportation, Logistics & Warehousing",
+     "awarding_body": "Logistics Sector Skill Council (LSC)",
+     "occupation": "Entrepreneur, Product Design / Catalogue management",
+     "hours": 480.0,
+     "entry_requirement": "Class 8 (lowest option listed; some options also need experience)",
+     "eligible_household_share": 0.956,
+     "valid_till": "30/11/2026",
+     "currently_valid_on_nqr": true,
+     "validity_note": null,
+     "source_url": "https://www.nqr.gov.in/qualifications/10002",
+     "retrieved_on": "2026-11-23",
+     "activity": "petty_trade",
+     "activity_label": "Small trade",
+     "relation": "value_add",
+     "reason": "47% of households in this group practise small trade (secondary activity); this qualification adds value to that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "high",
+     "estimated_trainee_households": 184,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 13236,
+     "qualification": "Commercial Vehicle Driver",
+     "nqr_code": "QG-03-AU-03583-2025-V2-ASDC",
+     "nsqf_level": 3.0,
+     "sector": "Automotive",
+     "awarding_body": "Automotive Skills Development Council (ASDC)",
+     "occupation": "Road Transportation (Driving)",
+     "hours": 420.0,
+     "entry_requirement": "Class 10 (lowest option listed; some options also need experience)",
+     "eligible_household_share": 0.771,
+     "valid_till": "18/02/2028",
+     "currently_valid_on_nqr": true,
+     "validity_note": null,
+     "source_url": "https://www.nqr.gov.in/qualifications/13236",
+     "retrieved_on": "2026-11-23",
+     "activity": "transport",
+     "activity_label": "Driving",
+     "relation": "strengthen",
+     "reason": "45% of households in this group practise driving (secondary activity); this qualification builds skill in that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "high",
+     "estimated_trainee_households": 179,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 11354,
+     "qualification": "Light Motor Vehicle Driver",
+     "nqr_code": "QG-2.5-AU-00715-2023-V1.1-ASDC",
+     "nsqf_level": 2.5,
+     "sector": "Automotive",
+     "awarding_body": "Automotive Skills Development Council (ASDC)",
+     "occupation": "Driving",
+     "hours": 240.0,
+     "entry_requirement": "Class 5 (lowest option listed; some options also need experience)",
+     "eligible_household_share": 0.997,
+     "valid_till": "29/07/2026",
+     "currently_valid_on_nqr": false,
+     "validity_note": "Validity on NQR ended 29/07/2026; check NQR for a newer version before use.",
+     "source_url": "https://www.nqr.gov.in/qualifications/11354",
+     "retrieved_on": "2026-11-23",
+     "activity": "transport",
+     "activity_label": "Driving",
+     "relation": "strengthen",
+     "reason": "45% of households in this group practise driving (secondary activity); this qualification builds skill in that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "medium",
+     "estimated_trainee_households": 179,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 9927,
+     "qualification": "E-commerce Delivery Associate",
+     "nqr_code": "QG-03-TW-00865-2023-V1-LSC",
+     "nsqf_level": 3.0,
+     "sector": "Transportation, Logistics & Warehousing",
+     "awarding_body": "Logistics Sector Skill Council (LSC)",
+     "occupation": "Fulfilment Centre Operations",
+     "hours": 540.0,
+     "entry_requirement": "Class 5 (lowest option listed; some options also need experience)",
+     "eligible_household_share": 0.997,
+     "valid_till": "31/08/2026",
+     "currently_valid_on_nqr": false,
+     "validity_note": "Validity on NQR ended 31/08/2026; check NQR for a newer version before use.",
+     "source_url": "https://www.nqr.gov.in/qualifications/9927",
+     "retrieved_on": "2026-11-23",
+     "activity": "transport",
+     "activity_label": "Driving",
+     "relation": "diversify",
+     "reason": "45% of households in this group practise driving (secondary activity); this qualification offers an alternative to that work.",
+     "evidence_status": "Needs local validation",
+     "confidence": "low",
+     "estimated_trainee_households": 179,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 11933,
+     "qualification": "Service Assistant (Domestic Electronics Products)",
+     "nqr_code": "QG-03-EH-02859-2024-V1-WBSC",
+     "nsqf_level": 3.0,
+     "sector": "Electronics & HW",
+     "awarding_body": "West Bengal State Council of Technical & Vocational Education and Skill Development (WBSCTVESD)",
+     "occupation": "Service Assistant (Domestic Electronics Products)",
+     "hours": 390.0,
+     "entry_requirement": "Class 8 (lowest option listed; some options also need experience)",
+     "eligible_household_share": 0.956,
+     "valid_till": "24/07/2027",
+     "currently_valid_on_nqr": true,
+     "validity_note": null,
+     "source_url": "https://www.nqr.gov.in/qualifications/11933",
+     "retrieved_on": "2026-11-23",
+     "activity": "repair_services",
+     "activity_label": "Repair services",
+     "relation": "strengthen",
+     "reason": "36% of households in this group practise repair services (secondary activity); this qualification builds skill in that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "high",
+     "estimated_trainee_households": 142,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 13772,
+     "qualification": "Assistant Electrician",
+     "nqr_code": "QG-03-CO-03951-2025-V2-CSDCI",
+     "nsqf_level": 3.0,
+     "sector": "Construction",
+     "awarding_body": "Construction Skill Development Council of India (CSDCI)",
+     "occupation": "Construction Electrical Works",
+     "hours": 390.0,
+     "entry_requirement": "Class 5 (lowest option listed; some options also need experience)",
+     "eligible_household_share": 0.997,
+     "valid_till": "30/04/2028",
+     "currently_valid_on_nqr": true,
+     "validity_note": null,
+     "source_url": "https://www.nqr.gov.in/qualifications/13772",
+     "retrieved_on": "2026-11-23",
+     "activity": "repair_services",
+     "activity_label": "Repair services",
+     "relation": "strengthen",
+     "reason": "36% of households in this group practise repair services (secondary activity); this qualification builds skill in that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "high",
+     "estimated_trainee_households": 142,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 14718,
+     "qualification": "Solar Panel Installation Technician",
+     "nqr_code": "QG-04-EH-04471-2025-V2-ESSCI",
+     "nsqf_level": 4.0,
+     "sector": "Electronics & HW",
+     "awarding_body": "Electronics Sector Skills Council Of India (ESSCI)",
+     "occupation": "Installation",
+     "hours": 480.0,
+     "entry_requirement": "Class 10 (lowest option listed; some options also need experience)",
+     "eligible_household_share": 0.771,
+     "valid_till": "07/10/2028",
+     "currently_valid_on_nqr": true,
+     "validity_note": null,
+     "source_url": "https://www.nqr.gov.in/qualifications/14718",
+     "retrieved_on": "2026-11-23",
+     "activity": "repair_services",
+     "activity_label": "Repair services",
+     "relation": "value_add",
+     "reason": "36% of households in this group practise repair services (secondary activity); this qualification adds value to that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "high",
+     "estimated_trainee_households": 142,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 10160,
+     "qualification": "Home Health Aide",
+     "nqr_code": "QG-03-HE-00658-2023-V1.1-HSSC",
+     "nsqf_level": 3.0,
+     "sector": "Healthcare",
+     "awarding_body": "Healthcare Sector Skill Council (HSSC)",
+     "occupation": "N/A",
+     "hours": 900.0,
+     "entry_requirement": "Class 8 (lowest option listed; some options also need experience)",
+     "eligible_household_share": 0.956,
+     "valid_till": "29/01/2026",
+     "currently_valid_on_nqr": false,
+     "validity_note": "Validity on NQR ended 29/01/2026; check NQR for a newer version before use.",
+     "source_url": "https://www.nqr.gov.in/qualifications/10160",
+     "retrieved_on": "2026-11-23",
+     "activity": "salaried",
+     "activity_label": "Salaried job",
+     "relation": "diversify",
+     "reason": "36% of households in this group practise salaried job (secondary activity); this qualification offers an alternative to that work.",
+     "evidence_status": "Needs local validation",
+     "confidence": "low",
+     "estimated_trainee_households": 141,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    }
+   ],
+   "skill_gaps": [],
+   "missing_information": [
+    "wages and earnings levels",
+    "local labour-market demand",
+    "training-centre availability"
+   ],
+   "disclaimer": "Recommendations are planning aids based on livelihood patterns. They do not guarantee employment or income."
+  },
+  {
+   "group": 4,
+   "name": "Handicraft + Tailoring",
+   "recommendations": [
+    {
+     "nqr_id": 13709,
+     "qualification": "Bamboo Work Artisan",
+     "nqr_code": "QG-03-HC-04003-2025-V2-HCSSC",
+     "nsqf_level": 3.0,
+     "sector": "Handicrafts & Carpets",
+     "awarding_body": "Handicrafts and Carpet Sector Skill Council (HCSSC)",
+     "occupation": "Stitching, Weaving, Making and Finishing-Handicrafts (Bamboo)",
+     "hours": 1020.0,
+     "entry_requirement": "Ability to read and write",
+     "eligible_household_share": 0.984,
+     "valid_till": "30/04/2028",
+     "currently_valid_on_nqr": true,
+     "validity_note": null,
+     "source_url": "https://www.nqr.gov.in/qualifications/13709",
+     "retrieved_on": "2026-11-23",
+     "activity": "handicraft",
+     "activity_label": "Handicraft",
+     "relation": "strengthen",
+     "reason": "96% of households in this group practise handicraft (dominant activity); this qualification builds skill in that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "high",
+     "estimated_trainee_households": 240,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 13734,
+     "qualification": "Jute Products Artisan",
+     "nqr_code": "QG-3.5-HC-04008-2025-V2-HCSSC",
+     "nsqf_level": 3.5,
+     "sector": "Handicrafts & Carpets",
+     "awarding_body": "Handicrafts and Carpet Sector Skill Council (HCSSC)",
+     "occupation": "Jute Printing, Dyeing and Weaving",
+     "hours": 420.0,
+     "entry_requirement": "Ability to read and write",
+     "eligible_household_share": 0.984,
+     "valid_till": "30/04/2028",
+     "currently_valid_on_nqr": true,
+     "validity_note": null,
+     "source_url": "https://www.nqr.gov.in/qualifications/13734",
+     "retrieved_on": "2026-11-23",
+     "activity": "handicraft",
+     "activity_label": "Handicraft",
+     "relation": "strengthen",
+     "reason": "96% of households in this group practise handicraft (dominant activity); this qualification builds skill in that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "high",
+     "estimated_trainee_households": 240,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 12701,
+     "qualification": "Two Shaft Handloom Weaver",
+     "nqr_code": "QG-03-TX-03347-2024-V2-TSC",
+     "nsqf_level": 3.0,
+     "sector": "Textile & Handloom",
+     "awarding_body": "Textile Sector Skill Council (TSC)",
+     "occupation": "Weaver",
+     "hours": 330.0,
+     "entry_requirement": "Class 5 (lowest option listed; some options also need experience)",
+     "eligible_household_share": 0.984,
+     "valid_till": "22/10/2027",
+     "currently_valid_on_nqr": true,
+     "validity_note": null,
+     "source_url": "https://www.nqr.gov.in/qualifications/12701",
+     "retrieved_on": "2026-11-23",
+     "activity": "handicraft",
+     "activity_label": "Handicraft",
+     "relation": "strengthen",
+     "reason": "96% of households in this group practise handicraft (dominant activity); this qualification builds skill in that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "high",
+     "estimated_trainee_households": 240,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 10002,
+     "qualification": "E-commerce Micro Entrepreneur",
+     "nqr_code": "QG-04-TW-01358-2023-V1-LSC",
+     "nsqf_level": 4.0,
+     "sector": "Transportation, Logistics & Warehousing",
+     "awarding_body": "Logistics Sector Skill Council (LSC)",
+     "occupation": "Entrepreneur, Product Design / Catalogue management",
+     "hours": 480.0,
+     "entry_requirement": "Class 8 (lowest option listed; some options also need experience)",
+     "eligible_household_share": 0.908,
+     "valid_till": "30/11/2026",
+     "currently_valid_on_nqr": true,
+     "validity_note": null,
+     "source_url": "https://www.nqr.gov.in/qualifications/10002",
+     "retrieved_on": "2026-11-23",
+     "activity": "tailoring",
+     "activity_label": "Tailoring",
+     "relation": "value_add",
+     "reason": "40% of households in this group practise tailoring (secondary activity); this qualification adds value to that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "high",
+     "estimated_trainee_households": 100,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 10200,
+     "qualification": "Self Employed Tailor",
+     "nqr_code": "QG-2.5-AP-01868-2024-V1.1-AMHSSC",
+     "nsqf_level": 2.5,
+     "sector": "Apparel",
+     "awarding_body": "Apparel, Madeups & HomeFurnishing Sector Skill Council (AMHSSC)",
+     "occupation": "Tailoring",
+     "hours": 300.0,
+     "entry_requirement": "Ability to read and write",
+     "eligible_household_share": 0.984,
+     "valid_till": "01/11/2026",
+     "currently_valid_on_nqr": false,
+     "validity_note": "Validity on NQR ended 01/11/2026; check NQR for a newer version before use.",
+     "source_url": "https://www.nqr.gov.in/qualifications/10200",
+     "retrieved_on": "2026-11-23",
+     "activity": "tailoring",
+     "activity_label": "Tailoring",
+     "relation": "strengthen",
+     "reason": "40% of households in this group practise tailoring (secondary activity); this qualification builds skill in that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "medium",
+     "estimated_trainee_households": 100,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 10422,
+     "qualification": "Sewing Machine Operator",
+     "nqr_code": "QG-2.5-AP-01866-2024-V1.1-AMHSSC",
+     "nsqf_level": 2.5,
+     "sector": "Apparel",
+     "awarding_body": "Apparel, Madeups & HomeFurnishing Sector Skill Council (AMHSSC)",
+     "occupation": "Sewing",
+     "hours": 300.0,
+     "entry_requirement": "Ability to read and write",
+     "eligible_household_share": 0.984,
+     "valid_till": "01/11/2026",
+     "currently_valid_on_nqr": false,
+     "validity_note": "Validity on NQR ended 01/11/2026; check NQR for a newer version before use.",
+     "source_url": "https://www.nqr.gov.in/qualifications/10422",
+     "retrieved_on": "2026-11-23",
+     "activity": "tailoring",
+     "activity_label": "Tailoring",
+     "relation": "strengthen",
+     "reason": "40% of households in this group practise tailoring (secondary activity); this qualification builds skill in that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "medium",
+     "estimated_trainee_households": 100,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    }
+   ],
+   "skill_gaps": [],
+   "missing_information": [
+    "wages and earnings levels",
+    "local labour-market demand",
+    "training-centre availability"
+   ],
+   "disclaimer": "Recommendations are planning aids based on livelihood patterns. They do not guarantee employment or income."
+  },
+  {
+   "group": 5,
+   "name": "Fishing",
+   "recommendations": [
+    {
+     "nqr_id": 14003,
+     "qualification": "Inland Capture Fisherman cum Primary Processor",
+     "nqr_code": "QG-03-AG-03920-2025-V2-ASCI",
+     "nsqf_level": 3.0,
+     "sector": "Agriculture",
+     "awarding_body": "Agriculture Skill Council of India (ASCI)",
+     "occupation": "Fisherman, Inland Water",
+     "hours": 270.0,
+     "entry_requirement": "Class 5 (lowest option listed; some options also need experience)",
+     "eligible_household_share": 0.965,
+     "valid_till": "30/04/2028",
+     "currently_valid_on_nqr": true,
+     "validity_note": null,
+     "source_url": "https://www.nqr.gov.in/qualifications/14003",
+     "retrieved_on": "2026-11-23",
+     "activity": "fishing",
+     "activity_label": "Fishing",
+     "relation": "strengthen",
+     "reason": "100% of households in this group practise fishing (dominant activity); this qualification builds skill in that work.",
+     "evidence_status": "Data-supported",
+     "confidence": "high",
+     "estimated_trainee_households": 230,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 13770,
+     "qualification": "Helper Electrician",
+     "nqr_code": "QG-02-CO-03950-2025-V2-CSDCI",
+     "nsqf_level": 2.0,
+     "sector": "Construction",
+     "awarding_body": "Construction Skill Development Council of India (CSDCI)",
+     "occupation": "Construction Electrical Works",
+     "hours": 270.0,
+     "entry_requirement": "No formal education required (one listed option)",
+     "eligible_household_share": 1.0,
+     "valid_till": "30/04/2028",
+     "currently_valid_on_nqr": true,
+     "validity_note": null,
+     "source_url": "https://www.nqr.gov.in/qualifications/13770",
+     "retrieved_on": "2026-11-23",
+     "activity": "nonfarm_casual",
+     "activity_label": "Non-farm casual",
+     "relation": "diversify",
+     "reason": "28% of households in this group practise non-farm casual (secondary activity); this qualification offers an alternative to that work.",
+     "evidence_status": "Needs local validation",
+     "confidence": "medium",
+     "estimated_trainee_households": 65,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 9796,
+     "qualification": "Assistant Mason",
+     "nqr_code": "QG-03-CO-00793-2023-V2-CSDCI",
+     "nsqf_level": 3.0,
+     "sector": "Construction",
+     "awarding_body": "Construction Skill Development Council of India (CSDCI)",
+     "occupation": "Masonry",
+     "hours": 360.0,
+     "entry_requirement": "Class 5 (lowest option listed; some options also need experience)",
+     "eligible_household_share": 0.965,
+     "valid_till": "31/08/2026",
+     "currently_valid_on_nqr": false,
+     "validity_note": "Validity on NQR ended 31/08/2026; check NQR for a newer version before use.",
+     "source_url": "https://www.nqr.gov.in/qualifications/9796",
+     "retrieved_on": "2026-11-23",
+     "activity": "nonfarm_casual",
+     "activity_label": "Non-farm casual",
+     "relation": "diversify",
+     "reason": "28% of households in this group practise non-farm casual (secondary activity); this qualification offers an alternative to that work.",
+     "evidence_status": "Needs local validation",
+     "confidence": "low",
+     "estimated_trainee_households": 65,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    },
+    {
+     "nqr_id": 9927,
+     "qualification": "E-commerce Delivery Associate",
+     "nqr_code": "QG-03-TW-00865-2023-V1-LSC",
+     "nsqf_level": 3.0,
+     "sector": "Transportation, Logistics & Warehousing",
+     "awarding_body": "Logistics Sector Skill Council (LSC)",
+     "occupation": "Fulfilment Centre Operations",
+     "hours": 540.0,
+     "entry_requirement": "Class 5 (lowest option listed; some options also need experience)",
+     "eligible_household_share": 0.965,
+     "valid_till": "31/08/2026",
+     "currently_valid_on_nqr": false,
+     "validity_note": "Validity on NQR ended 31/08/2026; check NQR for a newer version before use.",
+     "source_url": "https://www.nqr.gov.in/qualifications/9927",
+     "retrieved_on": "2026-11-23",
+     "activity": "nonfarm_casual",
+     "activity_label": "Non-farm casual",
+     "relation": "diversify",
+     "reason": "28% of households in this group practise non-farm casual (secondary activity); this qualification offers an alternative to that work.",
+     "evidence_status": "Needs local validation",
+     "confidence": "low",
+     "estimated_trainee_households": 65,
+     "training_provider": "Not verified by this platform - check accredited centres on Skill India Digital Hub (skillindiadigital.gov.in)."
+    }
+   ],
+   "skill_gaps": [
+    {
+     "gap": "Only 11% of households report any vocational training",
+     "implication": "Most members would be first-time trainees; Recognition of Prior Learning can certify existing skill."
+    }
+   ],
+   "missing_information": [
+    "wages and earnings levels",
+    "local labour-market demand",
+    "training-centre availability"
+   ],
+   "disclaimer": "Recommendations are planning aids based on livelihood patterns. They do not guarantee employment or income."
+  }
+ ],
+ "training_plan": [
+  {
+   "nqr_id": 12981,
+   "qualification": "Livestock Service Provider",
+   "nqr_code": "QG-04-AG-03413-2024-V2-ASCI",
+   "nsqf_level": 4.0,
+   "sector": "Agriculture",
+   "currently_valid_on_nqr": true,
+   "source_url": "https://www.nqr.gov.in/qualifications/12981",
+   "groups": [
+    "Dairy + Crop farming",
+    "Small livestock + Crop farming + Forest produce"
+   ],
+   "estimated_trainee_households": 771,
+   "evidence": [
+    "Data-supported"
+   ],
+   "demand_type": "Estimated from livelihood patterns (not confirmed demand)"
+  },
+  {
+   "nqr_id": 13360,
+   "qualification": "Organic Grower",
+   "nqr_code": "QG-04-AG-03540-2025-V2-ASCI",
+   "nsqf_level": 4.0,
+   "sector": "Agriculture",
+   "currently_valid_on_nqr": true,
+   "source_url": "https://www.nqr.gov.in/qualifications/13360",
+   "groups": [
+    "Dairy + Crop farming",
+    "Small livestock + Crop farming + Forest produce"
+   ],
+   "estimated_trainee_households": 637,
+   "evidence": [
+    "Data-supported"
+   ],
+   "demand_type": "Estimated from livelihood patterns (not confirmed demand)"
+  },
+  {
+   "nqr_id": 13210,
+   "qualification": "Micro-Irrigation Technician",
+   "nqr_code": "QG-04-AG-03566-2025-V2-ASCI",
+   "nsqf_level": 4.0,
+   "sector": "Agriculture",
+   "currently_valid_on_nqr": true,
+   "source_url": "https://www.nqr.gov.in/qualifications/13210",
+   "groups": [
+    "Dairy + Crop farming",
+    "Small livestock + Crop farming + Forest produce"
+   ],
+   "estimated_trainee_households": 637,
+   "evidence": [
+    "Data-supported"
+   ],
+   "demand_type": "Estimated from livelihood patterns (not confirmed demand)"
+  },
+  {
+   "nqr_id": 10755,
+   "qualification": "Organic Cultivator (Small Unit)",
+   "nqr_code": "QG-02-AG-00999-2023-V1-ASCI",
+   "nsqf_level": 2.0,
+   "sector": "Agriculture",
+   "currently_valid_on_nqr": false,
+   "source_url": "https://www.nqr.gov.in/qualifications/10755",
+   "groups": [
+    "Dairy + Crop farming",
+    "Small livestock + Crop farming + Forest produce"
+   ],
+   "estimated_trainee_households": 637,
+   "evidence": [
+    "Data-supported"
+   ],
+   "demand_type": "Estimated from livelihood patterns (not confirmed demand)"
+  },
+  {
+   "nqr_id": 13213,
+   "qualification": "Tractor Operator",
+   "nqr_code": "QG-04-AG-03565-2025-V2-ASCI",
+   "nsqf_level": 4.0,
+   "sector": "Agriculture",
+   "currently_valid_on_nqr": true,
+   "source_url": "https://www.nqr.gov.in/qualifications/13213",
+   "groups": [
+    "Farm labour + Construction + MGNREGA work"
+   ],
+   "estimated_trainee_households": 591,
+   "evidence": [
+    "Data-supported"
+   ],
+   "demand_type": "Estimated from livelihood patterns (not confirmed demand)"
+  },
+  {
+   "nqr_id": 11992,
+   "qualification": "Repair and Maintenance Technician (Farm Machinery)",
+   "nqr_code": "QG-04-AG-02609-2024-V2-ASCI",
+   "nsqf_level": 4.0,
+   "sector": "Agriculture",
+   "currently_valid_on_nqr": true,
+   "source_url": "https://www.nqr.gov.in/qualifications/11992",
+   "groups": [
+    "Farm labour + Construction + MGNREGA work"
+   ],
+   "estimated_trainee_households": 591,
+   "evidence": [
+    "Data-supported"
+   ],
+   "demand_type": "Estimated from livelihood patterns (not confirmed demand)"
+  },
+  {
+   "nqr_id": 10792,
+   "qualification": "Assistant Tractor Operator",
+   "nqr_code": "QG-02-AG-01012-2023-V1-ASCI",
+   "nsqf_level": 2.0,
+   "sector": "Agriculture",
+   "currently_valid_on_nqr": false,
+   "source_url": "https://www.nqr.gov.in/qualifications/10792",
+   "groups": [
+    "Farm labour + Construction + MGNREGA work"
+   ],
+   "estimated_trainee_households": 591,
+   "evidence": [
+    "Data-supported"
+   ],
+   "demand_type": "Estimated from livelihood patterns (not confirmed demand)"
+  },
+  {
+   "nqr_id": 13772,
+   "qualification": "Assistant Electrician",
+   "nqr_code": "QG-03-CO-03951-2025-V2-CSDCI",
+   "nsqf_level": 3.0,
+   "sector": "Construction",
+   "currently_valid_on_nqr": true,
+   "source_url": "https://www.nqr.gov.in/qualifications/13772",
+   "groups": [
+    "Farm labour + Construction + MGNREGA work",
+    "Mixed: Small trade, Driving, Repair services"
+   ],
+   "estimated_trainee_households": 505,
+   "evidence": [
+    "Data-supported"
+   ],
+   "demand_type": "Estimated from livelihood patterns (not confirmed demand)"
+  },
+  {
+   "nqr_id": 13770,
+   "qualification": "Helper Electrician",
+   "nqr_code": "QG-02-CO-03950-2025-V2-CSDCI",
+   "nsqf_level": 2.0,
+   "sector": "Construction",
+   "currently_valid_on_nqr": true,
+   "source_url": "https://www.nqr.gov.in/qualifications/13770",
+   "groups": [
+    "Farm labour + Construction + MGNREGA work",
+    "Fishing"
+   ],
+   "estimated_trainee_households": 428,
+   "evidence": [
+    "Data-supported",
+    "Needs local validation"
+   ],
+   "demand_type": "Estimated from livelihood patterns (not confirmed demand)"
+  },
+  {
+   "nqr_id": 13350,
+   "qualification": "Dairy Worker",
+   "nqr_code": "QG-2.5-AG-03543-2025-V2-ASCI",
+   "nsqf_level": 2.5,
+   "sector": "Agriculture",
+   "currently_valid_on_nqr": true,
+   "source_url": "https://www.nqr.gov.in/qualifications/13350",
+   "groups": [
+    "Dairy + Crop farming"
+   ],
+   "estimated_trainee_households": 387,
+   "evidence": [
+    "Data-supported"
+   ],
+   "demand_type": "Estimated from livelihood patterns (not confirmed demand)"
+  },
+  {
+   "nqr_id": 13349,
+   "qualification": "Dairy Farmer - Entrepreneur",
+   "nqr_code": "QG-04-AG-03544-2025-V2-ASCI",
+   "nsqf_level": 4.0,
+   "sector": "Agriculture",
+   "currently_valid_on_nqr": true,
+   "source_url": "https://www.nqr.gov.in/qualifications/13349",
+   "groups": [
+    "Dairy + Crop farming"
+   ],
+   "estimated_trainee_households": 387,
+   "evidence": [
+    "Data-supported"
+   ],
+   "demand_type": "Estimated from livelihood patterns (not confirmed demand)"
+  },
+  {
+   "nqr_id": 12994,
+   "qualification": "Poultry Farm Worker",
+   "nqr_code": "QG-03-AG-03418-2024-V2-ASCI",
+   "nsqf_level": 3.0,
+   "sector": "Agriculture",
+   "currently_valid_on_nqr": true,
+   "source_url": "https://www.nqr.gov.in/qualifications/12994",
+   "groups": [
+    "Small livestock + Crop farming + Forest produce"
+   ],
+   "estimated_trainee_households": 384,
+   "evidence": [
+    "Data-supported"
+   ],
+   "demand_type": "Estimated from livelihood patterns (not confirmed demand)"
+  },
+  {
+   "nqr_id": 13356,
+   "qualification": "Small Poultry Farmer",
+   "nqr_code": "QG-04-AG-03546-2025-V2-ASCI",
+   "nsqf_level": 4.0,
+   "sector": "Agriculture",
+   "currently_valid_on_nqr": true,
+   "source_url": "https://www.nqr.gov.in/qualifications/13356",
+   "groups": [
+    "Small livestock + Crop farming + Forest produce"
+   ],
+   "estimated_trainee_households": 384,
+   "evidence": [
+    "Data-supported"
+   ],
+   "demand_type": "Estimated from livelihood patterns (not confirmed demand)"
+  },
+  {
+   "nqr_id": 13819,
+   "qualification": "Rural Mason",
+   "nqr_code": "QG-3.5-CO-03962-2025-V2-CSDCI",
+   "nsqf_level": 3.5,
+   "sector": "Construction",
+   "currently_valid_on_nqr": true,
+   "source_url": "https://www.nqr.gov.in/qualifications/13819",
+   "groups": [
+    "Farm labour + Construction + MGNREGA work"
+   ],
+   "estimated_trainee_households": 363,
+   "evidence": [
+    "Data-supported"
+   ],
+   "demand_type": "Estimated from livelihood patterns (not confirmed demand)"
+  },
+  {
+   "nqr_id": 10754,
+   "qualification": "Micro-Irrigation Field Assistant",
+   "nqr_code": "QG-02-AG-01017-2023-V1-ASCI",
+   "nsqf_level": 2.0,
+   "sector": "Agriculture",
+   "currently_valid_on_nqr": false,
+   "source_url": "https://www.nqr.gov.in/qualifications/10754",
+   "groups": [
+    "Farm labour + Construction + MGNREGA work"
+   ],
+   "estimated_trainee_households": 323,
+   "evidence": [
+    "Needs local validation"
+   ],
+   "demand_type": "Estimated from livelihood patterns (not confirmed demand)"
+  },
+  {
+   "nqr_id": 10002,
+   "qualification": "E-commerce Micro Entrepreneur",
+   "nqr_code": "QG-04-TW-01358-2023-V1-LSC",
+   "nsqf_level": 4.0,
+   "sector": "Transportation, Logistics & Warehousing",
+   "currently_valid_on_nqr": true,
+   "source_url": "https://www.nqr.gov.in/qualifications/10002",
+   "groups": [
+    "Mixed: Small trade, Driving, Repair services",
+    "Handicraft + Tailoring"
+   ],
+   "estimated_trainee_households": 284,
+   "evidence": [
+    "Data-supported"
+   ],
+   "demand_type": "Estimated from livelihood patterns (not confirmed demand)"
+  },
+  {
+   "nqr_id": 9927,
+   "qualification": "E-commerce Delivery Associate",
+   "nqr_code": "QG-03-TW-00865-2023-V1-LSC",
+   "nsqf_level": 3.0,
+   "sector": "Transportation, Logistics & Warehousing",
+   "currently_valid_on_nqr": false,
+   "source_url": "https://www.nqr.gov.in/qualifications/9927",
+   "groups": [
+    "Mixed: Small trade, Driving, Repair services",
+    "Fishing"
+   ],
+   "estimated_trainee_households": 244,
+   "evidence": [
+    "Needs local validation"
+   ],
+   "demand_type": "Estimated from livelihood patterns (not confirmed demand)"
+  },
+  {
+   "nqr_id": 13709,
+   "qualification": "Bamboo Work Artisan",
+   "nqr_code": "QG-03-HC-04003-2025-V2-HCSSC",
+   "nsqf_level": 3.0,
+   "sector": "Handicrafts & Carpets",
+   "currently_valid_on_nqr": true,
+   "source_url": "https://www.nqr.gov.in/qualifications/13709",
+   "groups": [
+    "Handicraft + Tailoring"
+   ],
+   "estimated_trainee_households": 240,
+   "evidence": [
+    "Data-supported"
+   ],
+   "demand_type": "Estimated from livelihood patterns (not confirmed demand)"
+  },
+  {
+   "nqr_id": 13734,
+   "qualification": "Jute Products Artisan",
+   "nqr_code": "QG-3.5-HC-04008-2025-V2-HCSSC",
+   "nsqf_level": 3.5,
+   "sector": "Handicrafts & Carpets",
+   "currently_valid_on_nqr": true,
+   "source_url": "https://www.nqr.gov.in/qualifications/13734",
+   "groups": [
+    "Handicraft + Tailoring"
+   ],
+   "estimated_trainee_households": 240,
+   "evidence": [
+    "Data-supported"
+   ],
+   "demand_type": "Estimated from livelihood patterns (not confirmed demand)"
+  },
+  {
+   "nqr_id": 12701,
+   "qualification": "Two Shaft Handloom Weaver",
+   "nqr_code": "QG-03-TX-03347-2024-V2-TSC",
+   "nsqf_level": 3.0,
+   "sector": "Textile & Handloom",
+   "currently_valid_on_nqr": true,
+   "source_url": "https://www.nqr.gov.in/qualifications/12701",
+   "groups": [
+    "Handicraft + Tailoring"
+   ],
+   "estimated_trainee_households": 240,
+   "evidence": [
+    "Data-supported"
+   ],
+   "demand_type": "Estimated from livelihood patterns (not confirmed demand)"
+  },
+  {
+   "nqr_id": 14003,
+   "qualification": "Inland Capture Fisherman cum Primary Processor",
+   "nqr_code": "QG-03-AG-03920-2025-V2-ASCI",
+   "nsqf_level": 3.0,
+   "sector": "Agriculture",
+   "currently_valid_on_nqr": true,
+   "source_url": "https://www.nqr.gov.in/qualifications/14003",
+   "groups": [
+    "Fishing"
+   ],
+   "estimated_trainee_households": 230,
+   "evidence": [
+    "Data-supported"
+   ],
+   "demand_type": "Estimated from livelihood patterns (not confirmed demand)"
+  },
+  {
+   "nqr_id": 12577,
+   "qualification": "Retail Store Operations Assistant",
+   "nqr_code": "QG-02-OR-03320-2024-V2-RASCI",
+   "nsqf_level": 2.0,
+   "sector": "Retail",
+   "currently_valid_on_nqr": true,
+   "source_url": "https://www.nqr.gov.in/qualifications/12577",
+   "groups": [
+    "Mixed: Small trade, Driving, Repair services"
+   ],
+   "estimated_trainee_households": 184,
+   "evidence": [
+    "Data-supported"
+   ],
+   "demand_type": "Estimated from livelihood patterns (not confirmed demand)"
+  },
+  {
+   "nqr_id": 12569,
+   "qualification": "Retail Sales Assistant",
+   "nqr_code": "QG-03-OR-03322-2024-V2-RASCI",
+   "nsqf_level": 3.0,
+   "sector": "Retail",
+   "currently_valid_on_nqr": true,
+   "source_url": "https://www.nqr.gov.in/qualifications/12569",
+   "groups": [
+    "Mixed: Small trade, Driving, Repair services"
+   ],
+   "estimated_trainee_households": 184,
+   "evidence": [
+    "Data-supported"
+   ],
+   "demand_type": "Estimated from livelihood patterns (not confirmed demand)"
+  },
+  {
+   "nqr_id": 13236,
+   "qualification": "Commercial Vehicle Driver",
+   "nqr_code": "QG-03-AU-03583-2025-V2-ASDC",
+   "nsqf_level": 3.0,
+   "sector": "Automotive",
+   "currently_valid_on_nqr": true,
+   "source_url": "https://www.nqr.gov.in/qualifications/13236",
+   "groups": [
+    "Mixed: Small trade, Driving, Repair services"
+   ],
+   "estimated_trainee_households": 179,
+   "evidence": [
+    "Data-supported"
+   ],
+   "demand_type": "Estimated from livelihood patterns (not confirmed demand)"
+  },
+  {
+   "nqr_id": 11354,
+   "qualification": "Light Motor Vehicle Driver",
+   "nqr_code": "QG-2.5-AU-00715-2023-V1.1-ASDC",
+   "nsqf_level": 2.5,
+   "sector": "Automotive",
+   "currently_valid_on_nqr": false,
+   "source_url": "https://www.nqr.gov.in/qualifications/11354",
+   "groups": [
+    "Mixed: Small trade, Driving, Repair services"
+   ],
+   "estimated_trainee_households": 179,
+   "evidence": [
+    "Data-supported"
+   ],
+   "demand_type": "Estimated from livelihood patterns (not confirmed demand)"
+  },
+  {
+   "nqr_id": 14071,
+   "qualification": "Forest Nursery Raiser",
+   "nqr_code": "QG-04-AG-03922-2025-V2-ASCI",
+   "nsqf_level": 4.0,
+   "sector": "Agriculture",
+   "currently_valid_on_nqr": true,
+   "source_url": "https://www.nqr.gov.in/qualifications/14071",
+   "groups": [
+    "Small livestock + Crop farming + Forest produce"
+   ],
+   "estimated_trainee_households": 142,
+   "evidence": [
+    "Data-supported"
+   ],
+   "demand_type": "Estimated from livelihood patterns (not confirmed demand)"
+  },
+  {
+   "nqr_id": 13324,
+   "qualification": "Bamboo Cultivator",
+   "nqr_code": "QG-03-AG-03533-2025-V2-ASCI",
+   "nsqf_level": 3.0,
+   "sector": "Agriculture",
+   "currently_valid_on_nqr": true,
+   "source_url": "https://www.nqr.gov.in/qualifications/13324",
+   "groups": [
+    "Small livestock + Crop farming + Forest produce"
+   ],
+   "estimated_trainee_households": 142,
+   "evidence": [
+    "Data-supported"
+   ],
+   "demand_type": "Estimated from livelihood patterns (not confirmed demand)"
+  },
+  {
+   "nqr_id": 12604,
+   "qualification": "Essentials of Bamboo and Cane Craft",
+   "nqr_code": "QG-02-HC-03268-2024-V1-RUDSETI",
+   "nsqf_level": 2.0,
+   "sector": "Handicrafts & Carpets",
+   "currently_valid_on_nqr": true,
+   "source_url": "https://www.nqr.gov.in/qualifications/12604",
+   "groups": [
+    "Small livestock + Crop farming + Forest produce"
+   ],
+   "estimated_trainee_households": 142,
+   "evidence": [
+    "Data-supported"
+   ],
+   "demand_type": "Estimated from livelihood patterns (not confirmed demand)"
+  },
+  {
+   "nqr_id": 11933,
+   "qualification": "Service Assistant (Domestic Electronics Products)",
+   "nqr_code": "QG-03-EH-02859-2024-V1-WBSC",
+   "nsqf_level": 3.0,
+   "sector": "Electronics & HW",
+   "currently_valid_on_nqr": true,
+   "source_url": "https://www.nqr.gov.in/qualifications/11933",
+   "groups": [
+    "Mixed: Small trade, Driving, Repair services"
+   ],
+   "estimated_trainee_households": 142,
+   "evidence": [
+    "Data-supported"
+   ],
+   "demand_type": "Estimated from livelihood patterns (not confirmed demand)"
+  },
+  {
+   "nqr_id": 14718,
+   "qualification": "Solar Panel Installation Technician",
+   "nqr_code": "QG-04-EH-04471-2025-V2-ESSCI",
+   "nsqf_level": 4.0,
+   "sector": "Electronics & HW",
+   "currently_valid_on_nqr": true,
+   "source_url": "https://www.nqr.gov.in/qualifications/14718",
+   "groups": [
+    "Mixed: Small trade, Driving, Repair services"
+   ],
+   "estimated_trainee_households": 142,
+   "evidence": [
+    "Data-supported"
+   ],
+   "demand_type": "Estimated from livelihood patterns (not confirmed demand)"
+  },
+  {
+   "nqr_id": 10160,
+   "qualification": "Home Health Aide",
+   "nqr_code": "QG-03-HE-00658-2023-V1.1-HSSC",
+   "nsqf_level": 3.0,
+   "sector": "Healthcare",
+   "currently_valid_on_nqr": false,
+   "source_url": "https://www.nqr.gov.in/qualifications/10160",
+   "groups": [
+    "Mixed: Small trade, Driving, Repair services"
+   ],
+   "estimated_trainee_households": 141,
+   "evidence": [
+    "Needs local validation"
+   ],
+   "demand_type": "Estimated from livelihood patterns (not confirmed demand)"
+  },
+  {
+   "nqr_id": 10200,
+   "qualification": "Self Employed Tailor",
+   "nqr_code": "QG-2.5-AP-01868-2024-V1.1-AMHSSC",
+   "nsqf_level": 2.5,
+   "sector": "Apparel",
+   "currently_valid_on_nqr": false,
+   "source_url": "https://www.nqr.gov.in/qualifications/10200",
+   "groups": [
+    "Handicraft + Tailoring"
+   ],
+   "estimated_trainee_households": 100,
+   "evidence": [
+    "Data-supported"
+   ],
+   "demand_type": "Estimated from livelihood patterns (not confirmed demand)"
+  },
+  {
+   "nqr_id": 10422,
+   "qualification": "Sewing Machine Operator",
+   "nqr_code": "QG-2.5-AP-01866-2024-V1.1-AMHSSC",
+   "nsqf_level": 2.5,
+   "sector": "Apparel",
+   "currently_valid_on_nqr": false,
+   "source_url": "https://www.nqr.gov.in/qualifications/10422",
+   "groups": [
+    "Handicraft + Tailoring"
+   ],
+   "estimated_trainee_households": 100,
+   "evidence": [
+    "Data-supported"
+   ],
+   "demand_type": "Estimated from livelihood patterns (not confirmed demand)"
+  },
+  {
+   "nqr_id": 9796,
+   "qualification": "Assistant Mason",
+   "nqr_code": "QG-03-CO-00793-2023-V2-CSDCI",
+   "nsqf_level": 3.0,
+   "sector": "Construction",
+   "currently_valid_on_nqr": false,
+   "source_url": "https://www.nqr.gov.in/qualifications/9796",
+   "groups": [
+    "Farm labour + Construction + MGNREGA work",
+    "Fishing"
+   ],
+   "estimated_trainee_households": 65,
+   "evidence": [
+    "Needs local validation"
+   ],
+   "demand_type": "Estimated from livelihood patterns (not confirmed demand)"
+  }
+ ],
+ "method_table": [
+  {
+   "method": "kmeans",
+   "method_label": "K-Means",
+   "representation": "hellinger_share",
+   "distance": "euclidean",
+   "k": 6.0,
+   "k_choice": "best silhouette among stable k",
+   "n_groups": 6,
+   "noise_pct": 0.0,
+   "min_group_pct": 9.583333333333334,
+   "max_group_pct": 26.208333333333332,
+   "silhouette_native": 0.2804351138124283,
+   "silhouette_common": 0.2804351138124283,
+   "davies_bouldin": 1.623720267133244,
+   "calinski_harabasz": 409.04328945562247,
+   "explained_mix_variance_r2": 0.4607156401513445,
+   "within_group_jaccard_similarity": 0.416034072637558,
+   "between_group_jaccard_similarity": 0.09235170483589172,
+   "activity_coverage": 0.6676011904761904,
+   "activity_separation_cramers_v": 0.5792414880273571,
+   "activity_separation_epsilon_sq": 0.3923391336333166,
+   "mean_nmi_with_each_activity": 0.14407678756872572,
+   "bootstrap_ari_mean": 0.91958159406915,
+   "bootstrap_ari_p05": 0.6719934354425496,
+   "seed_ari_mean": 0.961065452521907,
+   "seed_ari_min": 0.740713462357043,
+   "seed_test": "20 seeds",
+   "subsample_ari": {
+    "50%": 0.9283724817310031,
+    "70%": 0.9405610280488366,
+    "90%": 0.9637156122396408
+   },
+   "admissible": true,
+   "rank_final": 1.4
+  },
+  {
+   "method": "gmm",
+   "method_label": "Gaussian Mixture",
+   "representation": "hellinger_share",
+   "distance": "euclidean",
+   "k": 3.0,
+   "k_choice": "no k met the stability rule; most stable k shown",
+   "n_groups": 3,
+   "noise_pct": 0.0,
+   "min_group_pct": 31.0,
+   "max_group_pct": 36.708333333333336,
+   "silhouette_native": 0.16938320955413463,
+   "silhouette_common": 0.16938320955413463,
+   "davies_bouldin": 2.393222062057877,
+   "calinski_harabasz": 325.3445142026659,
+   "explained_mix_variance_r2": 0.21350243490747411,
+   "within_group_jaccard_similarity": 0.27338284254074097,
+   "between_group_jaccard_similarity": 0.0914779081940651,
+   "activity_coverage": 0.3265694444444444,
+   "activity_separation_cramers_v": 0.38589043340580986,
+   "activity_separation_epsilon_sq": 0.18108789231014033,
+   "mean_nmi_with_each_activity": 0.11911436693962306,
+   "bootstrap_ari_mean": 0.7741045341763898,
+   "bootstrap_ari_p05": 0.5196206629421641,
+   "seed_ari_mean": 0.9737196794661734,
+   "seed_ari_min": 0.5884606336802907,
+   "seed_test": "20 seeds",
+   "subsample_ari": {
+    "50%": 0.7122945003983274,
+    "70%": 0.8443012149391375,
+    "90%": 0.8916678217280121
+   },
+   "admissible": true,
+   "rank_final": 3.2
+  },
+  {
+   "method": "ward",
+   "method_label": "Agglomerative (Ward)",
+   "representation": "hellinger_share",
+   "distance": "euclidean",
+   "k": 8.0,
+   "k_choice": "best silhouette among stable k",
+   "n_groups": 8,
+   "noise_pct": 0.0,
+   "min_group_pct": 7.291666666666667,
+   "max_group_pct": 18.125,
+   "silhouette_native": 0.2468306240962507,
+   "silhouette_common": 0.2468306240962507,
+   "davies_bouldin": 1.5662116960415795,
+   "calinski_harabasz": 351.0870322702689,
+   "explained_mix_variance_r2": 0.5067643827405308,
+   "within_group_jaccard_similarity": 0.41488754749298096,
+   "between_group_jaccard_similarity": 0.11132382601499557,
+   "activity_coverage": 0.6513333333333332,
+   "activity_separation_cramers_v": 0.6070342186767,
+   "activity_separation_epsilon_sq": 0.4265071097637422,
+   "mean_nmi_with_each_activity": 0.13978814224425257,
+   "bootstrap_ari_mean": 0.872582165146299,
+   "bootstrap_ari_p05": 0.767743459100268,
+   "seed_ari_mean": 1.0,
+   "seed_ari_min": 1.0,
+   "seed_test": "not applicable (deterministic)",
+   "subsample_ari": {
+    "50%": 0.8486245547035278,
+    "70%": 0.9037008984301627,
+    "90%": 0.9890243518928452
+   },
+   "admissible": true,
+   "rank_final": 1.6
+  },
+  {
+   "method": "avg_jaccard",
+   "method_label": "Agglomerative (average, Jaccard)",
+   "representation": "binary",
+   "distance": "jaccard",
+   "k": 3.0,
+   "k_choice": "no k met the stability rule; most stable k shown",
+   "n_groups": 3,
+   "noise_pct": 0.0,
+   "min_group_pct": 9.541666666666666,
+   "max_group_pct": 78.41666666666667,
+   "silhouette_native": 0.15359021723270416,
+   "silhouette_common": 0.13170344151121016,
+   "davies_bouldin": 2.187279331193904,
+   "calinski_harabasz": 183.0479549758954,
+   "explained_mix_variance_r2": 0.13249482532735468,
+   "within_group_jaccard_similarity": 0.2053297460079193,
+   "between_group_jaccard_similarity": 0.05893292650580406,
+   "activity_coverage": 0.32257341269841266,
+   "activity_separation_cramers_v": 0.3111152341364885,
+   "activity_separation_epsilon_sq": 0.13261712135630274,
+   "mean_nmi_with_each_activity": 0.09762224181915322,
+   "bootstrap_ari_mean": 0.665855066058296,
+   "bootstrap_ari_p05": 0.46617578590964537,
+   "seed_ari_mean": 1.0,
+   "seed_ari_min": 1.0,
+   "seed_test": "not applicable (deterministic)",
+   "subsample_ari": {
+    "50%": 0.6683316307415161,
+    "70%": 0.7067390546284097,
+    "90%": 0.6922293625355556
+   },
+   "admissible": false,
+   "rank_final": null
+  },
+  {
+   "method": "avg_gower",
+   "method_label": "Agglomerative (average, Gower)",
+   "representation": "gower",
+   "distance": "precomputed",
+   "k": 8.0,
+   "k_choice": "no k met the stability rule; most stable k shown",
+   "n_groups": 8,
+   "noise_pct": 0.0,
+   "min_group_pct": 0.125,
+   "max_group_pct": 36.083333333333336,
+   "silhouette_native": 0.13794246315956116,
+   "silhouette_common": 0.05537730972866917,
+   "davies_bouldin": 2.6187144190481995,
+   "calinski_harabasz": 117.08420592665229,
+   "explained_mix_variance_r2": 0.2551974517350508,
+   "within_group_jaccard_similarity": 0.30924612283706665,
+   "between_group_jaccard_similarity": 0.08034630864858627,
+   "activity_coverage": 0.4858412698412698,
+   "activity_separation_cramers_v": 0.43096212012004936,
+   "activity_separation_epsilon_sq": 0.21500695253206917,
+   "mean_nmi_with_each_activity": 0.12382200817872849,
+   "bootstrap_ari_mean": 0.6984316718499467,
+   "bootstrap_ari_p05": 0.5980804750884522,
+   "seed_ari_mean": 1.0,
+   "seed_ari_min": 1.0,
+   "seed_test": "not applicable (deterministic)",
+   "subsample_ari": {
+    "50%": 0.7139527964843855,
+    "70%": 0.7474418044546745,
+    "90%": 0.7466251953995701
+   },
+   "admissible": false,
+   "rank_final": null
+  },
+  {
+   "method": "kmodes",
+   "method_label": "K-Modes",
+   "representation": "binary",
+   "distance": "hamming",
+   "k": 3.0,
+   "k_choice": "no k met the stability rule; most stable k shown",
+   "n_groups": 3,
+   "noise_pct": 0.0,
+   "min_group_pct": 15.375,
+   "max_group_pct": 47.958333333333336,
+   "silhouette_native": 0.23939883152833843,
+   "silhouette_common": 0.11877423307140049,
+   "davies_bouldin": 2.4722637192099497,
+   "calinski_harabasz": 275.16559981726095,
+   "explained_mix_variance_r2": 0.18672187221536696,
+   "within_group_jaccard_similarity": 0.2734057903289795,
+   "between_group_jaccard_similarity": 0.0757204070687294,
+   "activity_coverage": 0.3151359126984127,
+   "activity_separation_cramers_v": 0.32677429664439667,
+   "activity_separation_epsilon_sq": 0.1449206970353974,
+   "mean_nmi_with_each_activity": 0.11168409140532404,
+   "bootstrap_ari_mean": 0.7423951445352428,
+   "bootstrap_ari_p05": 0.45228261282767634,
+   "seed_ari_mean": 0.47113589557924157,
+   "seed_ari_min": 0.13460954152141674,
+   "seed_test": "5 seeds",
+   "subsample_ari": {
+    "50%": 0.5376552564912108,
+    "70%": 0.6062379384667748,
+    "90%": 0.49786433030903615
+   },
+   "admissible": false,
+   "rank_final": null
+  },
+  {
+   "method": "kprototypes",
+   "method_label": "K-Prototypes",
+   "representation": "mixed",
+   "distance": "precomputed",
+   "k": 4.0,
+   "k_choice": "no k met the stability rule; most stable k shown",
+   "n_groups": 4,
+   "noise_pct": 0.0,
+   "min_group_pct": 10.5,
+   "max_group_pct": 56.666666666666664,
+   "silhouette_native": 0.10100220143795013,
+   "silhouette_common": -0.04295396974060909,
+   "davies_bouldin": 12.32902400864592,
+   "calinski_harabasz": 43.60915974408428,
+   "explained_mix_variance_r2": 0.05177539040853052,
+   "within_group_jaccard_similarity": 0.1500215381383896,
+   "between_group_jaccard_similarity": 0.15388835966587067,
+   "activity_coverage": 0.2625109126984127,
+   "activity_separation_cramers_v": 0.1689578262486712,
+   "activity_separation_epsilon_sq": 0.03942088700402094,
+   "mean_nmi_with_each_activity": 0.024895368701257206,
+   "bootstrap_ari_mean": 0.8024849955331066,
+   "bootstrap_ari_p05": 0.5157003707137775,
+   "seed_ari_mean": 0.8099778332661275,
+   "seed_ari_min": 0.5040687820480655,
+   "seed_test": "5 seeds",
+   "subsample_ari": {
+    "50%": 0.9861450677632907,
+    "70%": 0.8437340180185928,
+    "90%": 0.8369879416598671
+   },
+   "admissible": true,
+   "rank_final": 3.8
+  },
+  {
+   "method": "dbscan",
+   "method_label": "DBSCAN",
+   "representation": "hellinger_share",
+   "distance": "euclidean",
+   "k": null,
+   "k_choice": "density-based: chooses its own number of groups",
+   "n_groups": 1,
+   "noise_pct": 0.12499999999999734,
+   "min_group_pct": 99.875,
+   "max_group_pct": 99.875,
+   "silhouette_native": null,
+   "silhouette_common": null,
+   "davies_bouldin": null,
+   "calinski_harabasz": null,
+   "explained_mix_variance_r2": null,
+   "within_group_jaccard_similarity": null,
+   "between_group_jaccard_similarity": null,
+   "activity_coverage": null,
+   "activity_separation_cramers_v": null,
+   "activity_separation_epsilon_sq": null,
+   "mean_nmi_with_each_activity": null,
+   "bootstrap_ari_mean": 0.5770013950626597,
+   "bootstrap_ari_p05": 0.22504574475691025,
+   "seed_ari_mean": 1.0,
+   "seed_ari_min": 1.0,
+   "seed_test": "not applicable (deterministic)",
+   "subsample_ari": {
+    "50%": 0.6534762225538199,
+    "70%": 0.3825301626317512,
+    "90%": 0.7916486631756376
+   },
+   "admissible": false,
+   "rank_final": null
+  },
+  {
+   "method": "hdbscan",
+   "method_label": "HDBSCAN",
+   "representation": "hellinger_share",
+   "distance": "euclidean",
+   "k": null,
+   "k_choice": "density-based: chooses its own number of groups",
+   "n_groups": 25,
+   "noise_pct": 27.416666666666668,
+   "min_group_pct": 1.1666666666666667,
+   "max_group_pct": 5.75,
+   "silhouette_native": 0.4928927936148511,
+   "silhouette_common": 0.4928927936148511,
+   "davies_bouldin": 0.8076259435913612,
+   "calinski_harabasz": 472.73830390053365,
+   "explained_mix_variance_r2": 0.8685572305883087,
+   "within_group_jaccard_similarity": 0.7484763860702515,
+   "between_group_jaccard_similarity": 0.12825922667980194,
+   "activity_coverage": 0.8847876004592422,
+   "activity_separation_cramers_v": 0.8831767115849339,
+   "activity_separation_epsilon_sq": 0.8116644731332078,
+   "mean_nmi_with_each_activity": 0.17234798750053473,
+   "bootstrap_ari_mean": 0.7828585573711835,
+   "bootstrap_ari_p05": 0.7281021171951473,
+   "seed_ari_mean": 1.0,
+   "seed_ari_min": 1.0,
+   "seed_test": "not applicable (deterministic)",
+   "subsample_ari": {
+    "50%": 0.5826565124196612,
+    "70%": 0.745017205250577,
+    "90%": 0.9143723431002606
+   },
+   "admissible": false,
+   "rank_final": null
+  }
+ ]
+}
