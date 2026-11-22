@@ -1,0 +1,68 @@
+Baseline groups: {'Farm labour': 1303, 'Other work': 260, 'Cultivation': 151, 'Household industry': 7}
+Baseline scores: {'silhouette': 0.315, 'davies_bouldin': 0.971, 'calinski_harabasz': 390.208}
+K-Means              k=3 sil=0.321 DB=1.171 CH=781 min=0.236
+K-Means              k=4 sil=0.273 DB=1.197 CH=756 min=0.200
+K-Means              k=5 sil=0.268 DB=1.150 CH=719 min=0.141
+K-Means              k=6 sil=0.258 DB=1.190 CH=666 min=0.095
+K-Means              k=7 sil=0.241 DB=1.210 CH=637 min=0.085
+K-Means              k=8 sil=0.225 DB=1.283 CH=608 min=0.067
+K-Means              k=9 sil=0.224 DB=1.237 CH=577 min=0.052
+Gaussian Mixture     k=3 sil=0.306 DB=1.251 CH=700 min=0.203
+Gaussian Mixture     k=4 sil=0.256 DB=1.249 CH=682 min=0.175
+Gaussian Mixture     k=5 sil=0.242 DB=1.293 CH=598 min=0.099
+Gaussian Mixture     k=6 sil=0.234 DB=1.326 CH=553 min=0.094
+Gaussian Mixture     k=7 sil=0.218 DB=1.444 CH=515 min=0.059
+Gaussian Mixture     k=8 sil=0.219 DB=1.304 CH=519 min=0.033
+Gaussian Mixture     k=9 sil=0.204 DB=1.315 CH=510 min=0.041
+Hierarchical (Ward)  k=3 sil=0.292 DB=1.160 CH=624 min=0.157
+Hierarchical (Ward)  k=4 sil=0.235 DB=1.257 CH=625 min=0.157
+Hierarchical (Ward)  k=5 sil=0.217 DB=1.234 CH=600 min=0.157
+Hierarchical (Ward)  k=6 sil=0.208 DB=1.267 CH=553 min=0.052
+Hierarchical (Ward)  k=7 sil=0.189 DB=1.398 CH=516 min=0.052
+Hierarchical (Ward)  k=8 sil=0.188 DB=1.394 CH=492 min=0.045
+Hierarchical (Ward)  k=9 sil=0.169 DB=1.451 CH=471 min=0.045
+HDBSCAN mcs=20 k=2 noise=0.51 sil=0.490
+HDBSCAN mcs=40 k=2 noise=0.75 sil=0.445
+HDBSCAN mcs=60 k=2 noise=0.75 sil=0.445
+HDBSCAN mcs=100 k=0 noise=1.00 sil=nan
+K-Means 4 {'boot_ari_vs_full_mean': 0.883, 'boot_ari_vs_full_p05': 0.769, 'boot_pairwise_ari_mean': 0.839, 'seed_ari_mean': 1.0, 'seed_ari_min': 1.0}
+Gaussian Mixture 4 {'boot_ari_vs_full_mean': 0.803, 'boot_ari_vs_full_p05': 0.584, 'boot_pairwise_ari_mean': 0.739, 'seed_ari_mean': 0.979, 'seed_ari_min': 0.893}
+Hierarchical (Ward) 4 {'boot_ari_vs_full_mean': 0.477, 'boot_ari_vs_full_p05': 0.374, 'boot_pairwise_ari_mean': 0.547, 'seed_ari_mean': 1.0, 'seed_ari_min': 1.0}
+K-Means 3 {'boot_ari_vs_full_mean': 0.933, 'boot_ari_vs_full_p05': 0.859, 'boot_pairwise_ari_mean': 0.899, 'seed_ari_mean': 1.0, 'seed_ari_min': 0.998}
+Hierarchical (Ward) 3 {'boot_ari_vs_full_mean': 0.566, 'boot_ari_vs_full_p05': 0.421, 'boot_pairwise_ari_mean': 0.694, 'seed_ari_mean': 1.0, 'seed_ari_min': 1.0}
+Gaussian Mixture 3 {'boot_ari_vs_full_mean': 0.865, 'boot_ari_vs_full_p05': 0.71, 'boot_pairwise_ari_mean': 0.812, 'seed_ari_mean': 1.0, 'seed_ari_min': 1.0}
+
+Chosen: K-Means k = 4
+{
+  "n_units": 1721,
+  "n_sc_households": 18504076,
+  "chosen_method": "K-Means",
+  "k": 4,
+  "silhouette": 0.27330961902157697,
+  "baseline_silhouette": 0.31462569621037045,
+  "davies_bouldin": 1.1971158738583227,
+  "baseline_davies_bouldin": 0.9711609935046899,
+  "calinski_harabasz": 755.5042881028409,
+  "baseline_calinski_harabasz": 390.2083629439019,
+  "mean_activity_epsilon_sq": 0.4346513547726505,
+  "baseline_mean_activity_epsilon_sq": 0.23903389308921402,
+  "bootstrap_ari": 0.883290036311761,
+  "bootstrap_ari_p05": 0.7694714844290245,
+  "bootstrap_pairwise_ari": 0.8388679616710341,
+  "seed_ari_mean": 1.0,
+  "seed_ari_min": 1.0,
+  "n_bootstrap": 50,
+  "n_seeds": 30,
+  "seed": 42,
+  "pca_explained_variance": [
+    0.4415166952164791,
+    0.273941706858557
+  ],
+  "baseline_group_sizes": {
+    "Farm labour": 1303,
+    "Other work": 260,
+    "Cultivation": 151,
+    "Household industry": 7
+  },
+  "ari_model_vs_baseline": 0.23041750372388864
+}

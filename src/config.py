@@ -8,6 +8,12 @@ PROCESSED = ROOT / "data" / "processed"
 MODELS = ROOT / "models"
 REPORTS = ROOT / "reports"
 
+# Number of groups. Set from the k-selection scan plus interpretability (README "Decisions"):
+# k=3 scores best on the indices but merges seasonal and year-round farm labour, which need
+# different skilling formats. k=4 separates them at a small cost in silhouette.
+# Set FINAL_K = None to let the index rank-average decide alone.
+FINAL_K = 4
+
 # Units with fewer SC households than this are dropped: their shares are too noisy to cluster.
 MIN_SC_HOUSEHOLDS = 100
 

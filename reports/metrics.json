@@ -1,0 +1,33 @@
+{
+  "n_units": 1721,
+  "n_sc_households": 18504076,
+  "chosen_method": "K-Means",
+  "k": 4,
+  "silhouette": 0.27330961902157697,
+  "baseline_silhouette": 0.31462569621037045,
+  "davies_bouldin": 1.1971158738583227,
+  "baseline_davies_bouldin": 0.9711609935046899,
+  "calinski_harabasz": 755.5042881028409,
+  "baseline_calinski_harabasz": 390.2083629439019,
+  "mean_activity_epsilon_sq": 0.4346513547726505,
+  "baseline_mean_activity_epsilon_sq": 0.23903389308921402,
+  "bootstrap_ari": 0.883290036311761,
+  "bootstrap_ari_p05": 0.7694714844290245,
+  "bootstrap_pairwise_ari": 0.8388679616710341,
+  "seed_ari_mean": 1.0,
+  "seed_ari_min": 1.0,
+  "n_bootstrap": 50,
+  "n_seeds": 30,
+  "seed": 42,
+  "pca_explained_variance": [
+    0.4415166952164791,
+    0.273941706858557
+  ],
+  "baseline_group_sizes": {
+    "Farm labour": 1303,
+    "Other work": 260,
+    "Cultivation": 151,
+    "Household industry": 7
+  },
+  "ari_model_vs_baseline": 0.23041750372388864
+}
