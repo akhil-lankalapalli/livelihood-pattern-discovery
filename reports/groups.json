@@ -1,0 +1,229 @@
+[
+  {
+    "group": 1,
+    "units": 596,
+    "share_of_units": 0.3463102847181871,
+    "sc_households": 5462774,
+    "main_cultivation": 0.07014651716114921,
+    "main_farm_labour": 0.2936105635142607,
+    "main_household_industry": 0.01605390624590858,
+    "main_other_work": 0.10114018072301267,
+    "seasonal_cultivation": 0.030721347581668678,
+    "seasonal_farm_labour": 0.39710810370682725,
+    "seasonal_household_industry": 0.019769199027871484,
+    "seasonal_other_work": 0.07145018203930138,
+    "broad_Cultivation": 0.10086786474281789,
+    "broad_Farm labour": 0.6907186672210879,
+    "broad_Household industry": 0.03582310527378006,
+    "broad_Other work": 0.17259036276231404,
+    "seasonal_share": 0.5154264011058578,
+    "literacy_rate": 0.5430180665896331,
+    "female_literacy_rate": 0.4268871126042584,
+    "female_work_participation": 0.25705639029535365,
+    "diversity_index": 0.628376919081471,
+    "significantly_higher": [
+      "seasonal_farm_labour",
+      "seasonal_household_industry"
+    ],
+    "top_states": "Bihar 61%; Uttar Pradesh 20%; West Bengal 16%",
+    "name": "Mainly farm labour, mostly seasonal work",
+    "summary": "69% of SC workers here earn from farm wage labour and 17% from non-farm work; 52% find work for less than 6 months a year.",
+    "gaps": [
+      "Under-employment: 52% of workers are seasonal (< 6 months), vs 37% across all blocks.",
+      "Heavy reliance on farm wage labour (69% of workers), which is typically low-paid (wage levels are not in this data).",
+      "Literacy 54%, below the all-block median of 59%: courses need low entry requirements."
+    ],
+    "tracks": [
+      {
+        "track": "Short off-season courses (4-8 weeks) timed to the lean farm season, with Recognition of Prior Learning (RPL)",
+        "why": "52% of workers are seasonal, so courses must fit idle months and not cost a working season.",
+        "status": "Data-supported"
+      },
+      {
+        "track": "Construction trades: assistant mason, bar-bender, electrician / plumber helper",
+        "why": "Construction is the most common non-farm option for seasonal farm workers; local and migrant demand must be confirmed.",
+        "status": "Needs expert review"
+      },
+      {
+        "track": "Farm machinery operation and maintenance (tractor, harvester, pump)",
+        "why": "69% already work on farms; mechanisation skills raise earnings within the work they know.",
+        "status": "Data-supported"
+      },
+      {
+        "track": "Craft and home-based production skills (tailoring, food processing) through SHGs",
+        "why": "Household industry is higher than in other groups, but small (4%).",
+        "status": "Needs expert review"
+      },
+      {
+        "track": "Foundational literacy, numeracy and digital literacy bundled with every course",
+        "why": "Literacy is 54%, below the median; without this, trainees drop out of certificate courses.",
+        "status": "Data-supported"
+      }
+    ],
+    "main_activities": "Farm labour 69%, Non-farm work 17%, Cultivation 10%",
+    "significantly_higher_labels": [
+      "Farm labour (seasonal)",
+      "Household industry (seasonal)"
+    ]
+  },
+  {
+    "group": 2,
+    "units": 419,
+    "share_of_units": 0.24346310284718187,
+    "sc_households": 4270435,
+    "main_cultivation": 0.07008761341122977,
+    "main_farm_labour": 0.5091037294663977,
+    "main_household_industry": 0.014405008826380556,
+    "main_other_work": 0.13486593718096168,
+    "seasonal_cultivation": 0.012687161148596424,
+    "seasonal_farm_labour": 0.2110337136869865,
+    "seasonal_household_industry": 0.009143909541543958,
+    "seasonal_other_work": 0.03867292673790342,
+    "broad_Cultivation": 0.0827747745598262,
+    "broad_Farm labour": 0.7201374431533842,
+    "broad_Household industry": 0.023548918367924512,
+    "broad_Other work": 0.1735388639188651,
+    "seasonal_share": 0.2855371900826446,
+    "literacy_rate": 0.558651789327629,
+    "female_literacy_rate": 0.47061527852271856,
+    "female_work_participation": 0.3407014018468016,
+    "diversity_index": 0.572369083718556,
+    "significantly_higher": [
+      "main_farm_labour"
+    ],
+    "top_states": "Bihar 39%; Tamil Nadu 35%; West Bengal 15%",
+    "name": "Mainly farm labour, mostly year-round work",
+    "summary": "72% of SC workers here earn from farm wage labour and 17% from non-farm work; 29% find work for less than 6 months a year.",
+    "gaps": [
+      "Heavy reliance on farm wage labour (72% of workers), which is typically low-paid (wage levels are not in this data)."
+    ],
+    "tracks": [
+      {
+        "track": "Farm machinery operation and maintenance (tractor, harvester, pump)",
+        "why": "72% already work on farms; mechanisation skills raise earnings within the work they know.",
+        "status": "Data-supported"
+      },
+      {
+        "track": "Dairy, goat and poultry rearing as a second income",
+        "why": "Year-round farm workers have little time to retrain; livestock adds income at home. Livestock is not separated in this data.",
+        "status": "Needs expert review"
+      }
+    ],
+    "main_activities": "Farm labour 72%, Non-farm work 17%",
+    "significantly_higher_labels": [
+      "Farm labour"
+    ]
+  },
+  {
+    "group": 3,
+    "units": 362,
+    "share_of_units": 0.21034282393957002,
+    "sc_households": 5105198,
+    "main_cultivation": 0.3029926342050719,
+    "main_farm_labour": 0.19704334418669794,
+    "main_household_industry": 0.01406374373404679,
+    "main_other_work": 0.14379450786088352,
+    "seasonal_cultivation": 0.0837231355597332,
+    "seasonal_farm_labour": 0.17794290882531955,
+    "seasonal_household_industry": 0.01180355145673945,
+    "seasonal_other_work": 0.06863617417150769,
+    "broad_Cultivation": 0.3867157697648051,
+    "broad_Farm labour": 0.3749862530120175,
+    "broad_Household industry": 0.02586729519078624,
+    "broad_Other work": 0.2124306820323912,
+    "seasonal_share": 0.3346106522297939,
+    "literacy_rate": 0.5835828886834505,
+    "female_literacy_rate": 0.43942889098598437,
+    "female_work_participation": 0.3742351144856311,
+    "diversity_index": 0.7941088800919904,
+    "significantly_higher": [
+      "main_cultivation",
+      "seasonal_cultivation"
+    ],
+    "top_states": "Rajasthan 52%; Uttar Pradesh 33%; West Bengal 12%",
+    "name": "Cultivation + farm labour mix",
+    "summary": "39% of SC workers here earn from own-farm cultivation and 37% from farm wage labour; 33% find work for less than 6 months a year.",
+    "gaps": [
+      "39% cultivate their own land, but farm size, irrigation and crop income are not in this data."
+    ],
+    "tracks": [
+      {
+        "track": "Improved cultivation: organic grower, micro-irrigation technician, seed and nursery work (Agriculture Skill Council tracks)",
+        "why": "Own-farm cultivation is 39% of work here, well above other groups; productivity skills apply directly.",
+        "status": "Data-supported"
+      },
+      {
+        "track": "Farmer producer groups, post-harvest handling and market linkage",
+        "why": "Many small cultivators; collective selling helps, but land size and crops are not in this data.",
+        "status": "Needs expert review"
+      }
+    ],
+    "main_activities": "Cultivation 39%, Farm labour 37%, Non-farm work 21%",
+    "significantly_higher_labels": [
+      "Cultivation",
+      "Cultivation (seasonal)"
+    ]
+  },
+  {
+    "group": 4,
+    "units": 344,
+    "share_of_units": 0.199883788495061,
+    "sc_households": 3665669,
+    "main_cultivation": 0.08930204073398239,
+    "main_farm_labour": 0.19983771889885185,
+    "main_household_industry": 0.03740098017110406,
+    "main_other_work": 0.3949554657225221,
+    "seasonal_cultivation": 0.020213635858959512,
+    "seasonal_farm_labour": 0.11621378299917931,
+    "seasonal_household_industry": 0.02223882122125157,
+    "seasonal_other_work": 0.11983755439414921,
+    "broad_Cultivation": 0.1095156765929419,
+    "broad_Farm labour": 0.31605150189803116,
+    "broad_Household industry": 0.05963980139235563,
+    "broad_Other work": 0.5147930201166713,
+    "seasonal_share": 0.26879245081228154,
+    "literacy_rate": 0.6940950503765536,
+    "female_literacy_rate": 0.6111879442241047,
+    "female_work_participation": 0.18692902541141898,
+    "diversity_index": 0.7603032764265729,
+    "significantly_higher": [
+      "main_household_industry",
+      "main_other_work",
+      "seasonal_other_work"
+    ],
+    "top_states": "West Bengal 42%; Punjab 15%; Tamil Nadu 15%",
+    "name": "Non-farm work + farm labour mix, mostly year-round work",
+    "summary": "51% of SC workers here earn from non-farm work and 32% from farm wage labour; 27% find work for less than 6 months a year.",
+    "gaps": [
+      "Only 19% of SC women are in paid work (median 27%)."
+    ],
+    "tracks": [
+      {
+        "track": "Non-farm service trades: electrician, electronics / mobile repair, driving and logistics, retail sales",
+        "why": "51% already do non-farm work; these trades build on it. Which trades are in demand locally must be checked.",
+        "status": "Needs expert review"
+      },
+      {
+        "track": "Entrepreneurship and micro-enterprise support (income-generating assets under PM-AJAY grant-in-aid)",
+        "why": "A larger non-farm share and higher literacy suggest readiness for self-employment; the credit and market data needed to confirm this is missing.",
+        "status": "Needs expert review"
+      },
+      {
+        "track": "Craft and home-based production skills (tailoring, food processing) through SHGs",
+        "why": "Household industry is higher than in other groups, but small (6%).",
+        "status": "Needs expert review"
+      },
+      {
+        "track": "Women-focused courses close to home (tailoring, food processing, beauty and wellness, care work)",
+        "why": "Few SC women are in paid work here; why (norms, care duties, no jobs) is not in the data.",
+        "status": "Needs expert review"
+      }
+    ],
+    "main_activities": "Non-farm work 51%, Farm labour 32%, Cultivation 11%",
+    "significantly_higher_labels": [
+      "Household industry",
+      "Other work",
+      "Other work (seasonal)"
+    ]
+  }
+]
