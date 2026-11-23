@@ -31,7 +31,8 @@ pip install -r requirements.txt
 python run.py
 ```
 
-Then open http://127.0.0.1:8000. The first run builds the frontend. Trained artifacts are committed,
+Then open http://127.0.0.1:8000. If port 8000 is used by another program, run `python run.py --port 8001`
+and open http://127.0.0.1:8001 instead. The first run builds the frontend. Trained artifacts are committed,
 so no retraining is needed. Use `python run.py --retrain` to re-run the full experiment (about 4–5 minutes).
 
 Development mode (hot reload): `uvicorn api.main:app --reload` in `backend/`, plus `npm run dev` in
