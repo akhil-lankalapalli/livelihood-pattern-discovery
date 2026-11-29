@@ -3,7 +3,7 @@
   "configurations": [
     {
       "name": "skilling-app",
-      "runtimeExecutable": "python",
+      "runtimeExecutable": ".venv/bin/python",
       "runtimeArgs": [
         "-m",
         "streamlit",
@@ -18,7 +18,7 @@
     },
     {
       "name": "platform",
-      "runtimeExecutable": "python",
+      "runtimeExecutable": ".venv/bin/python",
       "runtimeArgs": [
         "run.py",
         "--port",
